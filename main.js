@@ -1,10 +1,11 @@
 (function ($) {
     "use strict";
     
-    // Initiate the wowjs for animations
+    // Initiate the wowjs
     new WOW().init();
     
-    // Back to top button functionality
+    
+    // Back to top button
     $(window).scroll(function () {
         if ($(this).scrollTop() > 200) {
             $('.back-to-top').fadeIn('slow');
@@ -15,23 +16,6 @@
     $('.back-to-top').click(function () {
         $('html, body').animate({scrollTop: 0}, 1500, 'easeInOutExpo');
         return false;
-    });
-    
-    // Smooth scrolling for navigation links
-    $('.navbar-nav a[href*="#"]').on('click', function () {
-        $('html, body').animate({
-            scrollTop: $(this.hash).offset().top - 45
-        }, 1000, 'easeInOutExpo');
-        return false;
-    });
-    
-    // Navbar scroll effect
-    $(window).scroll(function () {
-        if ($(this).scrollTop() > 100) {
-            $('.navbar').addClass('navbar-scrolled');
-        } else {
-            $('.navbar').removeClass('navbar-scrolled');
-        }
     });
     
     

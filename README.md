@@ -1,9 +1,4 @@
-# 🌿 SoulZen Mental Health Wellness Application
-
-![GitHub stars](https://img.shields.io/github/stars/prachichoudhary2004/SoulZen-MentalHealthCompanion?style=social)
-![GitHub forks](https://img.shields.io/github/forks/prachichoudhary2004/SoulZen-MentalHealthCompanion?style=social)
-![GitHub issues](https://img.shields.io/github/issues/prachichoudhary2004/SoulZen-MentalHealthCompanion)
-![GitHub license](https://img.shields.io/github/license/prachichoudhary2004/SoulZen-MentalHealthCompanion)
+# 🌿 SoulZen – Mental Health Wellness Application
 
 SoulZen is a comprehensive, full-stack mental health and wellness platform designed to provide accessible support through interactive tools. It empowers users to self-assess their mental well-being, learn about mental health, relax with peaceful music, practice yoga poses, build habits, and receive empathetic support from an AI chatbot — all within a beautifully designed, modern interface.
 

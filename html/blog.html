@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blogs - SoulZen</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" />
+  
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
+  
+  <!-- Animate CSS -->
+  <link href="../css/animate.min.css" rel="stylesheet" />
+  
+  <style>
+    /* Enhanced Body and Background */
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Open Sans', sans-serif;
+      background: 
+        radial-gradient(circle at 70% 20%, #a8e6a3 0%, transparent 40%),
+        radial-gradient(circle at 85% 60%, #7ec8e3 0%, transparent 45%),
+        radial-gradient(circle at 60% 80%, #bde5b8 0%, transparent 40%),
+        linear-gradient(135deg, #d9c6e3 0%, #cfd8d3 40%, #c3e6cb 70%, #7ec8e3 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      padding-top: 80px;
+    }
+
+    /* Enhanced Navbar Styles */
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.95) !important;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-link {
+      color: #000000 !important;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 8px 15px;
+      transition: all 0.3s ease;
+      border-bottom: 2px solid transparent;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: #e91e63 !important;
+      border-bottom-color: #e91e63;
+    }
+
+    .nav-link.active {
+      color: #e91e63 !important;
+      border-bottom-color: #e91e63;
+    }
+
+    /* Blog Container */
+    .blog-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* Blog Header */
+    .blog-header {
+      text-align: center;
+      margin-bottom: 50px;
+      animation: fadeInDown 1s ease;
+    }
+
+    .blog-header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, #e91e63, #9c27b0, #2196f3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .blog-header p {
+      font-size: 1.1rem;
+      color: #34495e;
+      font-weight: 400;
+    }
+
+    /* Blog Grid Layout */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    /* Enhanced Blog Cards */
+    .blog-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      animation: fadeInUp 0.8s ease;
+      position: relative;
+    }
+
+    .blog-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #e91e63, #9c27b0, #2196f3);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .blog-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .blog-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Blog Card Image */
+    .blog-card .card-header {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .blog-card .card-header img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .blog-card:hover .card-header img {
+      transform: scale(1.1);
+    }
+
+    /* Blog Card Content */
+    .blog-card .card-body {
+      padding: 25px;
+    }
+
+    .blog-card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 15px;
+      line-height: 1.4;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .blog-card p {
+      color: #34495e;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* User Section */
+    .user {
+      display: flex;
+      align-items: center;
+      padding-top: 15px;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .user img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      margin-right: 15px;
+      border: 3px solid #f0f0f0;
+    }
+
+    .user-info h5 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 3px;
+    }
+
+    .user-info small {
+      color: #7f8c8d;
+      font-size: 0.8rem;
+    }
+
+    /* Read More Button */
+    .tag.tag-green {
+      background: linear-gradient(135deg, #27ae60, #2ecc71);
+      color: white;
+      padding: 6px 15px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      margin-top: 8px;
+    }
+
+    .tag.tag-green:hover {
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Stagger Animation for Cards */
+    .blog-card:nth-child(1) { animation-delay: 0.1s; }
+    .blog-card:nth-child(2) { animation-delay: 0.2s; }
+    .blog-card:nth-child(3) { animation-delay: 0.3s; }
+    .blog-card:nth-child(4) { animation-delay: 0.4s; }
+    .blog-card:nth-child(5) { animation-delay: 0.5s; }
+    .blog-card:nth-child(6) { animation-delay: 0.6s; }
+    .blog-card:nth-child(7) { animation-delay: 0.7s; }
+    .blog-card:nth-child(8) { animation-delay: 0.8s; }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .blog-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .blog-header h1 {
+        font-size: 2rem;
+      }
+      
+      .blog-container {
+        padding: 20px 15px;
+      }
+    }
+
+    /* Special Card Classes */
+    .bb1, .bb {
+      margin: 0;
+    }
+
+    .bb1 .blog-card {
+      animation-delay: 0.9s;
+    }
+
+    .bb .blog-card {
+      animation-delay: 1.0s;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Modern Navbar with Dark Text -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav" style="background: linear-gradient(135deg, #ffe6f2 0%, #e6f3ff 50%, #e6ffe6 100%); border: none; box-shadow: 0 1px 10px rgba(255,182,193,0.2); transition: all 0.3s ease; z-index: 1000; height: 60px;">
+    <div class="container-fluid px-4">
+      <!-- Brand -->
+      <a class="navbar-brand d-flex align-items-center" href="../frontend/index.html" style="font-weight: 600; font-size: 1.4rem; color: #2c3e50; text-decoration: none; letter-spacing: 1px;">
+        <img src="../images file/pic.jpg" alt="SoulZen" style="height: 25px; margin-right: 8px; border-radius: 12px; opacity: 0.8;">
+        <span style="color: #e91e63;">S</span><span style="color: #9c27b0;">oul</span><span style="color: #2196f3;">Zen</span>
+      </a>
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" style="border: none; padding: 2px 6px;">
+        <span style="color: #2c3e50; font-size: 1.2rem;"><i class="fas fa-bars"></i></span>
+      </button>
+
+      <!-- Navigation -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="../frontend/index.html#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="../frontend/index.html#feature">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="./music.html">Peace Box</a></li>
+          <li class="nav-item"><a class="nav-link" href="./games.html">Games</a></li>
+          <li class="nav-item"><a class="nav-link" href="./therapists.html">Therapists</a></li>
+          <li class="nav-item"><a class="nav-link" href="./diary.html">Journal</a></li>
+          <li class="nav-item"><a class="nav-link active" href="./blog.html">Articles</a></li>
+          <li class="nav-item"><a class="nav-link" href="./community.html">Community</a></li>
+          <li class="nav-item d-flex align-items-center ml-2">
+            <a href="./Login.html" class="nav-link" style="color: #4caf50; font-weight: 600;">Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+  <script src="../scripts/auth-ui.js"></script>
+  <!-- Navbar ends -->
+
+  <!-- Blog Container -->
+  <div class="blog-container">
+    <!-- Blog Header -->
+    <div class="blog-header">
+      <h1>Mental Wellness Articles</h1>
+      <p>Discover insights, stories, and expert advice on mental health and wellness</p>
+    </div>
+
+    <!-- Blog Grid -->
+    <div class="blog-grid">
+      
+      <!-- Blog Card 3 -->
+      <div class="blog-card">
+        <div class="card-header">
+          <img src="https://lucentyogafitness.com/wp-content/uploads/2019/06/beginner-yoga-class-e1570998013759.jpg" alt="Benefits of flexibility" />
+        </div>
+        <div class="card-body">
+          <h3>Benefits of Flexibility</h3>
+          <p>Most people take part in aerobic activity to improve their cardiovascular endurance and burn fat. People weight-train to maintain lean muscle tissue and build strength.</p>
+          <div class="user">
+            <img src="https://cdn.icon-icons.com/icons2/1879/PNG/512/iconfinder-8-avatar-2754583_120515.png" alt="user" />
+            <div class="user-info">
+              <h5>American Council on Exercise</h5>
+              <small>April 21, 2022</small>
+              <a href="https://www.acefitness.org/resources/everyone/blog/6646/benefits-of-flexibility/" target="_blank">
+                <span class="tag tag-green">Read More</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog Card 4 -->
+      <div class="blog-card">
+        <div class="card-header">
+          <img src="https://media.istockphoto.com/photos/loneliness-teenage-girls-picture-id1308753258?b=1&k=20&m=1308753258&s=170667a&w=0&h=37CIPQDwK_Ic50FLEm3bt3aakkyVwc7gL9pdeK2qJ-U=" alt="What is depression?" />
+        </div>
+        <div class="card-body">
+          <h3>What is Depression?</h3>
+          <p>Sadness, having a loss of interest or pleasure in daily activities are familiar feelings for all. If it affects our lives substantially, it's depression.</p>
+          <div class="user">
+            <img src="https://cdn.icon-icons.com/icons2/1879/PNG/512/iconfinder-8-avatar-2754583_120515.png" alt="user" />
+            <div class="user-info">
+              <h5>Medical News Today</h5>
+              <small>April 16, 2022</small>
+              <a href="https://www.medicalnewstoday.com/articles/8933" target="_blank"> 
+                <span class="tag tag-green">Read More</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog Card 5 -->
+      <div class="blog-card">
+        <div class="card-header">
+          <img src="https://www.helpguide.org/wp-content/uploads/resistance-band-woman-doing-leg-workout-768.jpg" alt="The Importance of Exercise" />
+        </div>
+        <div class="card-body">
+          <h3>The Importance of Exercise</h3>
+          <p>We all know that exercise is important in our daily lives, but we may not know why or what exercise can do for us.</p>
+          <div class="user">
+            <img src="https://cdn.icon-icons.com/icons2/1879/PNG/512/iconfinder-8-avatar-2754583_120515.png" alt="user" />
+            <div class="user-info">
+              <h5>Skills You Need</h5>
+              <small>1 week ago</small>
+              <a href="https://www.skillsyouneed.com/ps/exercise.html" target="_blank"> 
+                <span class="tag tag-green">Read More</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog Card 6 -->
+      <div class="blog-card">
+        <div class="card-header">
+          <img src="https://assets.entrepreneur.com/content/3x2/2000/1606943699-GettyImages-1256155083.jpg" alt="What is mental fitness?" />
+        </div>
+        <div class="card-body">
+          <h3>What is Mental Fitness?</h3>
+          <p>As with physical fitness, mental fitness has far-reaching benefits. But what does it mean to exercise your mind? Can the brain do crunches?</p>
+          <div class="user">
+            <img src="https://cdn.icon-icons.com/icons2/1879/PNG/512/iconfinder-8-avatar-2754583_120515.png" alt="user" />
+            <div class="user-info">
+              <h5>Jenna Sinclair</h5>
+              <small>September 24, 2021</small>
+              <a href="https://www.betterup.com/blog/what-does-it-mean-to-be-mentally-fit" target="_blank">
+                <span class="tag tag-green">Read More</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog Card 7 -->
+      <div class="blog-card">
+        <div class="card-header">
+          <img src="https://www.ippf.org/sites/default/files/2022-03/Self-care_general%20_88905_Aimee%20Capstick_IPPF_Aimee%20Capstick%20.jpg" alt="What is Self-Care?" />
+        </div>
+        <div class="card-body">
+          <h3>What is Self-Care?</h3>
+          <p>The words "self" and "care" are about taking care of yourself. And this is fundamental. Self-Care is not about taking care of the projection people or society have on you.</p>
+          <div class="user">
+            <img src="https://cdn.icon-icons.com/icons2/1879/PNG/512/iconfinder-8-avatar-2754583_120515.png" alt="user" />
+            <div class="user-info">
+              <h5>Meryem Alaoui</h5>
+              <small>May 8, 2017</small>
+              <a href="https://medium.com/thrive-global/what-is-self-care-cd87975e8406" target="_blank"> 
+                <span class="tag tag-green">Read More</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog Card 8 -->
+      <div class="blog-card">
+        <div class="card-header">
+          <img src="https://i1.wp.com/rakuten.today/wp-content/uploads/2016/10/iStock_67249941_MEDIUM.jpg?fit=1200%2C800&ssl=1" alt="Benefits & Simplicity of Meditation" />
+        </div>
+        <div class="card-body">
+          <h3>Benefits & Simplicity of Meditation</h3>
+          <p>While there are habits on the list that relate to mindfulness (e.g. Singletasking - Doing one thing at a time and paying attention while doing it), meditation as a specific habit doesn't show up.</p>
+          <div class="user">
+            <img src="https://cdn.icon-icons.com/icons2/1879/PNG/512/iconfinder-8-avatar-2754583_120515.png" alt="user" />
+            <div class="user-info">
+              <h5>Andrew Merle</h5>
+              <small>May 17, 2018</small>
+              <a href="https://medium.com/the-mission/the-benefits-and-simplicity-of-meditation-33b0567d1e3f" target="_blank"> 
+                <span class="tag tag-green">Read More</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- JavaScript for Navbar Scroll Effect -->
+    <script>
+      window.addEventListener('scroll', function() {
+        const nav = document.getElementById('mainNav');
+        if (window.scrollY > 50) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      });
+    </script>
+
+  </body>
+
+  <script src="../scripts/api.js"></script>
+  <script src="../scripts/chatbot-widget.js"></script>
+
+</html>

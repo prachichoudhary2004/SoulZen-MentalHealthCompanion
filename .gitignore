@@ -1,0 +1,15 @@
+﻿node_modules/
+.env
+__pycache__/
+*.log
+.DS_Store
+*.sqlite3
+.vscode/
+.idea/
+*.pyc
+npm-debug.log
+dist/
+build/
+coverage/
+backend/.env
+frontend/.env

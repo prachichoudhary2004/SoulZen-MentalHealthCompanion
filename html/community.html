@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Support - SoulZen</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet" />
+  <link href="../style.css" rel="stylesheet" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../Favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../Favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../Favicon/favicon-16x16.png">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(-45deg, #e0f2f1, #e3f2fd, #b2dfdb, #bbdefb);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      min-height: 100vh;
+      color: #2c3e50;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .community-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .community-header h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #e91e63, #9c27b0, #2196f3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .community-header p {
+      font-size: 1.1rem;
+      color: #34495e;
+    }
+
+    .post-form-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(233, 30, 99, 0.1);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      margin-bottom: 40px;
+      position: relative;
+    }
+    .post-form-container::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #e91e63, #9c27b0, #2196f3, #4caf50);
+      border-radius: 15px 15px 0 0;
+    }
+
+    .post-form-container textarea {
+      width: 100%;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      resize: none;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .post-form-container textarea:focus {
+      border-color: #9c27b0;
+      box-shadow: 0 0 10px rgba(156, 39, 176, 0.1);
+    }
+
+    .name-input-group {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    .name-input-group input {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 10px 15px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .name-input-group input:focus {
+      border-color: #9c27b0;
+    }
+
+    .post-btn {
+      background: linear-gradient(135deg, #e91e63 0%, #9c27b0 100%);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(233,30,99,0.3);
+    }
+    .post-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(233,30,99,0.4);
+    }
+
+    .community-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .community-post {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(233, 30, 99, 0.1);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+    .community-post:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+    .community-post::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #e91e63, #9c27b0, #2196f3, #4caf50);
+      border-radius: 15px 15px 0 0;
+      opacity: 0.6;
+    }
+
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      align-items: center;
+    }
+    .post-author {
+      font-weight: 600;
+      color: #2c3e50;
+      display: flex;
+      align-items: center;
+    }
+    .post-time {
+      font-size: 0.85rem;
+      color: #999;
+    }
+    .post-content {
+      color: #34495e;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      white-space: pre-wrap;
+    }
+
+    .post-tags {
+      margin-bottom: 15px;
+    }
+    .post-tag {
+      background: rgba(33, 150, 243, 0.1);
+      color: #2196f3;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    .post-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 15px;
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .support-btn {
+      background: none;
+      border: none;
+      color: #999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .support-btn i {
+      font-size: 1.2rem;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .support-btn:hover i {
+      transform: scale(1.2);
+    }
+    .support-btn.supported {
+      color: #e91e63;
+    }
+    .support-btn.supported i {
+      animation: heartBeat 0.5s ease-in-out;
+    }
+
+    @keyframes heartBeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.3); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+
+    .comments-list {
+      border-left: 2px solid #eee;
+      padding-left: 15px;
+      margin-top: 15px;
+    }
+    .comment {
+      margin-bottom: 10px;
+    }
+    .comment strong {
+      color: #2c3e50;
+    }
+    .comment p {
+      color: #555;
+    }
+
+    /* Quora-like Styles */
+    .search-box {
+      position: relative;
+    }
+    
+    .search-input:focus {
+      border-color: #2196f3;
+      box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+    }
+    
+    .search-suggestions {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      border: 1px solid #e9ecef;
+      border-top: none;
+      border-radius: 0 0 15px 15px;
+      max-height: 300px;
+      overflow-y: auto;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .suggestion-item {
+      padding: 12px 20px;
+      cursor: pointer;
+      border-bottom: 1px solid #f8f9fa;
+      transition: background 0.2s;
+    }
+    
+    .suggestion-item:hover {
+      background: #f8f9fa;
+    }
+    
+    .topic-pills {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .topic-pill {
+      border-radius: 20px;
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(5px);
+      border: 2px solid transparent;
+    }
+    
+    .topic-pill:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    
+    .topic-pill.active {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 8px 25px rgba(233,30,99,0.3);
+    }
+    
+    .sidebar-section {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.03);
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+    
+    .sidebar-title {
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .btn-create-post {
+      width: 100%;
+      background: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 25px;
+      padding: 12px 20px;
+      text-align: left;
+      color: #888;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .btn-create-post:hover {
+      background: white;
+      border-color: #2196f3;
+      box-shadow: 0 4px 15px rgba(33, 150, 243, 0.1);
+      color: #2196f3;
+    }
+    
+    .trending-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .trending-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    
+    .trending-item:hover {
+      background: #f8f9fa;
+    }
+    
+    .trending-number {
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, #e91e63, #9c27b0);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    
+    .trending-text {
+      font-size: 0.85rem;
+      color: #333;
+      font-weight: 500;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    
+    .stat-item {
+      text-align: center;
+      padding: 10px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+    
+    .stat-number {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #2196f3;
+    }
+    
+    .stat-label {
+      font-size: 0.75rem;
+      color: #666;
+      margin-top: 2px;
+    }
+    
+    .contributors-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .contributor-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    
+    .contributor-item:hover {
+      background: #f8f9fa;
+    }
+    
+    .contributor-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e91e63, #9c27b0);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    
+    .contributor-info {
+      flex: 1;
+    }
+    
+    .contributor-name {
+      font-weight: 600;
+      color: #333;
+      font-size: 0.85rem;
+    }
+    
+    .contributor-stats {
+      font-size: 0.75rem;
+      color: #666;
+    }
+    
+    .sort-options {
+      display: flex;
+      gap: 5px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 4px;
+    }
+    
+    .sort-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #666;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    
+    .sort-btn:hover {
+      background: white;
+      color: #333;
+    }
+    
+    .sort-btn.active {
+      background: white;
+      color: #2196f3;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    /* Post Styles for Grid Boxes Layout */
+    .post-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(15px);
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      border: 1px solid rgba(255,255,255,0.8);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      height: fit-content;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .post-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #e91e63, #9c27b0, #2196f3, #4caf50);
+      border-radius: 15px 15px 0 0;
+      opacity: 0.8;
+    }
+    
+    .post-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      border-color: rgba(233,30,99,0.3);
+    }
+    
+    .post-card:hover::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(135deg, rgba(233,30,99,0.05), rgba(156,39,176,0.05));
+      border-radius: 15px;
+      pointer-events: none;
+    }
+    
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+    
+    .post-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e91e63, #9c27b0);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    
+    .post-author-info {
+      flex: 1;
+    }
+    
+    .post-author {
+      font-weight: 600;
+      color: #333;
+      font-size: 0.95rem;
+    }
+    
+    .post-time {
+      font-size: 0.8rem;
+      color: #666;
+    }
+    
+    .post-content {
+      color: #333;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      flex: 1;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+    }
+    
+    .post-tags {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    
+    .post-tag {
+      background: rgba(33, 150, 243, 0.1);
+      color: #2196f3;
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .post-tag:hover {
+      background: rgba(33, 150, 243, 0.2);
+      transform: translateY(-1px);
+    }
+    
+    .post-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #f0f0f0;
+      margin-top: auto;
+    }
+    
+    .post-action-btn {
+      background: rgba(233, 30, 99, 0.05);
+      border: 1px solid rgba(233, 30, 99, 0.1);
+      color: #666;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      backdrop-filter: blur(5px);
+    }
+    
+    .post-action-btn:hover {
+      background: rgba(233, 30, 99, 0.1);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(233, 30, 99, 0.15);
+    }
+    
+    .post-action-btn.liked {
+      color: #e91e63;
+      background: rgba(233, 30, 99, 0.2);
+      border-color: rgba(233, 30, 99, 0.4);
+      animation: likeAnimation 0.4s ease;
+    }
+    
+    .post-action-btn.commented {
+      color: #2196f3;
+      background: rgba(33, 150, 243, 0.2);
+      border-color: rgba(33, 150, 243, 0.4);
+    }
+    
+    @keyframes likeAnimation {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.3); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    
+    /* Comments Section */
+    .comments-section {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #f0f0f0;
+      display: none;
+    }
+    
+    .comment-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 15px;
+      padding: 12px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+    
+    .comment-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2196f3, #9c27b0);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    
+    .comment-content {
+      flex: 1;
+    }
+    
+    .comment-author {
+      font-weight: 600;
+      color: #333;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+    
+    .comment-text {
+      color: #555;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    
+    .comment-time {
+      font-size: 0.75rem;
+      color: #999;
+      margin-top: 4px;
+    }
+    
+    .comment-input-container {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    .comment-input {
+      flex: 1;
+      border: 1px solid #e9ecef;
+      border-radius: 20px;
+      padding: 8px 15px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    
+    .comment-input:focus {
+      border-color: #2196f3;
+    }
+    
+    .comment-submit-btn {
+      background: #2196f3;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .comment-submit-btn:hover {
+      background: #1976d2;
+      transform: translateY(-1px);
+    }
+    
+    /* Modal Styles */
+    .modal-content {
+      border-radius: 15px;
+      border: none;
+    }
+    
+    .modal-header {
+      border-bottom: 1px solid #f0f0f0;
+      padding: 20px;
+    }
+    
+    .modal-body {
+      padding: 20px;
+    }
+    
+    .post-form-textarea {
+      width: 100%;
+      border: 1px solid #e9ecef;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 1rem;
+      resize: vertical;
+      min-height: 120px;
+      outline: none;
+    }
+    
+    .post-form-textarea:focus {
+      border-color: #2196f3;
+      box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+    }
+    
+    .post-form-tags {
+      width: 100%;
+      border: 1px solid #e9ecef;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      outline: none;
+    }
+    
+    .post-form-tags:focus {
+      border-color: #2196f3;
+    }
+    
+    .notification-toast {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: white;
+      border-radius: 10px;
+      padding: 15px 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      z-index: 1000;
+      max-width: 300px;
+      border-left: 4px solid #4caf50;
+      animation: slideIn 0.3s ease;
+    }
+    
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(-30px) scale(1.2);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-60px) scale(0.8);
+        opacity: 0;
+      }
+    }
+    
+    .animating {
+      animation: pulse 0.4s ease;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    
+    .shake {
+      animation: shake 0.5s ease;
+      border-color: #e91e63 !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Modern Navbar with Dark Text -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav" style="background: linear-gradient(135deg, #ffe6f2 0%, #e6f3ff 50%, #e6ffe6 100%); border: none; box-shadow: 0 1px 10px rgba(255,182,193,0.2); transition: all 0.3s ease; z-index: 1000; height: 60px;">
+    <div class="container-fluid px-4">
+      <!-- Brand -->
+      <a class="navbar-brand d-flex align-items-center" href="../frontend/index.html" style="font-weight: 600; font-size: 1.4rem; color: #2c3e50; text-decoration: none; letter-spacing: 1px;">
+        <img src="../images file/pic.jpg" alt="SoulZen" style="height: 25px; margin-right: 8px; border-radius: 12px; opacity: 0.8;">
+        <span style="color: #e91e63;">S</span><span style="color: #9c27b0;">oul</span><span style="color: #2196f3;">Zen</span>
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" style="border: none; padding: 2px 6px;">
+        <span style="color: #2c3e50; font-size: 1.2rem;"><i class="fas fa-bars"></i></span>
+      </button>
+
+      <!-- Navigation -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto align-items-center" style="gap: 8px;">
+          <li class="nav-item">
+            <a class="nav-link" href="../frontend/index.html#hero" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../frontend/index.html#feature" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Features
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../html/music.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Peace Box
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../html/games.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Games
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../html/therapists.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Therapists
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../html/diary.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Journal
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../html/community.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Community
+            </a>
+          </li>
+          <li class="nav-item d-flex align-items-center" style="margin-left: 12px;">
+            <a href="../html/Login.html" class="nav-link" style="color: #4caf50; font-weight: 600; font-size: 0.85rem; padding: 4px 8px; transition: all 0.3s ease;">
+              Login
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- ... -->
+  <script src="../scripts/auth-ui.js"></script>
+
+  <div class="container" style="flex: 1; margin-top: 100px; margin-bottom: 60px;">
+    
+    <!-- Hero Section with Search -->
+    <div class="hero-section text-center mb-5" style="background: 
+        radial-gradient(circle at 70% 20%, #ffe6f2 0%, transparent 40%),
+        radial-gradient(circle at 85% 60%, #e6f3ff 0%, transparent 45%),
+        radial-gradient(circle at 60% 80%, #e6ffe6 0%, transparent 40%),
+        linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+        border-radius: 25px; padding: 40px 30px; backdrop-filter: blur(10px); border: 1px solid rgba(233,30,99,0.2); box-shadow: 0 8px 32px rgba(233,30,99,0.1);">
+      <h1 class="mb-3" style="font-size: 2.5rem; font-weight: 700; background: linear-gradient(90deg, #e91e63, #9c27b0, #2196f3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+        SoulZen Community
+      </h1>
+      <p class="text-muted mb-4" style="font-size: 1.1rem; color: #666;">Share your journey, support others, and grow together in a safe mental health space</p>
+      
+      <!-- Enhanced Search -->
+      <div class="search-container" style="max-width: 600px; margin: 0 auto;">
+        <div class="input-group">
+          <input type="text" id="searchPosts" class="form-control search-input" placeholder="Search posts, topics, or people..." style="border-radius: 25px 0 0 25px; border: 2px solid rgba(233,30,99,0.3); padding: 15px 25px; font-size: 1rem; background: rgba(255,255,255,0.95); backdrop-filter: blur(5px);">
+          <div class="input-group-append">
+            <button class="btn btn-search" type="button" style="border-radius: 0 25px 25px 0; border: 2px solid rgba(233,30,99,0.3); border-left: none; background: linear-gradient(135deg, #e91e63, #9c27b0); color: white; padding: 15px 25px;">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Topic Navigation -->
+    <div class="topic-navigation mb-5">
+      <div class="topic-pills-horizontal" style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; padding: 20px; background: rgba(255,255,255,0.85); border-radius: 20px; backdrop-filter: blur(10px); border: 1px solid rgba(233,30,99,0.2); box-shadow: 0 4px 15px rgba(233,30,99,0.1);">
+        <button class="topic-pill active" data-topic="all" style="background: linear-gradient(135deg, #e91e63, #9c27b0); color: white; border: none;">
+          <i class="fas fa-globe"></i> All Posts
+        </button>
+        <button class="topic-pill" data-topic="anxiety" style="background: rgba(76,175,80,0.15); color: #4caf50; border: 1px solid rgba(76,175,80,0.4);">
+          <i class="fas fa-brain"></i> Anxiety
+        </button>
+        <button class="topic-pill" data-topic="depression" style="background: rgba(33,150,243,0.15); color: #2196f3; border: 1px solid rgba(33,150,243,0.4);">
+          <i class="fas fa-cloud-rain"></i> Depression
+        </button>
+        <button class="topic-pill" data-topic="relationships" style="background: rgba(233,30,99,0.15); color: #e91e63; border: 1px solid rgba(233,30,99,0.4);">
+          <i class="fas fa-heart"></i> Relationships
+        </button>
+        <button class="topic-pill" data-topic="work" style="background: rgba(255,152,0,0.15); color: #ff9800; border: 1px solid rgba(255,152,0,0.4);">
+          <i class="fas fa-briefcase"></i> Work Stress
+        </button>
+        <button class="topic-pill" data-topic="recovery" style="background: rgba(156,39,176,0.15); color: #9c27b0; border: 1px solid rgba(156,39,176,0.4);">
+          <i class="fas fa-seedling"></i> Recovery
+        </button>
+        <button class="topic-pill" data-topic="mindfulness" style="background: rgba(0,150,136,0.15); color: #009688; border: 1px solid rgba(0,150,136,0.4);">
+          <i class="fas fa-spa"></i> Mindfulness
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content Area with Horizontal Grid -->
+    <div class="main-content-horizontal">
+      
+      <!-- Top Stats Bar -->
+      <div class="stats-bar mb-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+        <div class="stat-card" style="background: linear-gradient(135deg, rgba(233,30,99,0.1), rgba(156,39,176,0.1)); border-radius: 15px; padding: 20px; text-align: center; backdrop-filter: blur(10px); border: 1px solid rgba(233,30,99,0.2);">
+          <div class="stat-number" id="totalPosts" style="font-size: 2rem; font-weight: 700; color: #e91e63;">0</div>
+          <div class="stat-label" style="color: #666; font-size: 0.9rem; margin-top: 5px;">Community Posts</div>
+        </div>
+        <div class="stat-card" style="background: linear-gradient(135deg, rgba(33,150,243,0.1), rgba(76,175,80,0.1)); border-radius: 15px; padding: 20px; text-align: center; backdrop-filter: blur(10px); border: 1px solid rgba(33,150,243,0.2);">
+          <div class="stat-number" id="totalLikes" style="font-size: 2rem; font-weight: 700; color: #2196f3;">0</div>
+          <div class="stat-label" style="color: #666; font-size: 0.9rem; margin-top: 5px;">Supportive Likes</div>
+        </div>
+        <div class="stat-card" style="background: linear-gradient(135deg, rgba(156,39,176,0.1), rgba(0,150,136,0.1)); border-radius: 15px; padding: 20px; text-align: center; backdrop-filter: blur(10px); border: 1px solid rgba(156,39,176,0.2);">
+          <div class="stat-number" id="totalComments" style="font-size: 2rem; font-weight: 700; color: #9c27b0;">0</div>
+          <div class="stat-label" style="color: #666; font-size: 0.9rem; margin-top: 5px;">Helpful Comments</div>
+        </div>
+        <div class="stat-card" style="background: linear-gradient(135deg, rgba(76,175,80,0.1), rgba(255,152,0,0.1)); border-radius: 15px; padding: 20px; text-align: center; backdrop-filter: blur(10px); border: 1px solid rgba(76,175,80,0.2);">
+          <div class="stat-number" style="font-size: 2rem; font-weight: 700; color: #4caf50;">24/7</div>
+          <div class="stat-label" style="color: #666; font-size: 0.9rem; margin-top: 5px;">Support Available</div>
+        </div>
+      </div>
+
+      <!-- Create Post Section -->
+      <div class="create-post-section mb-5">
+        <div class="create-post-card" style="background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); border-radius: 20px; padding: 25px; border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 8px 32px rgba(0,0,0,0.1); cursor: pointer; transition: all 0.3s ease;" onclick="openPostModal()">
+          <div class="d-flex align-items-center">
+            <div class="create-post-avatar" style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #e91e63, #9c27b0); color: white; display: flex; align-items: center; justify-content: center; margin-right: 20px;">
+              <i class="fas fa-user"></i>
+            </div>
+            <div class="create-post-input flex-grow-1" style="background: rgba(0,0,0,0.05); border-radius: 15px; padding: 15px 20px; color: #666;">
+              What's on your mind? Share your journey...
+            </div>
+            <div class="create-post-actions" style="margin-left: 20px;">
+              <button class="btn btn-gradient" style="background: linear-gradient(135deg, #e91e63, #9c27b0); color: white; border: none; border-radius: 15px; padding: 12px 25px; font-weight: 600;">
+                <i class="fas fa-plus mr-2"></i>Create Post
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sort Options -->
+      <div class="sort-options mb-4" style="display: flex; gap: 10px; background: rgba(255,255,255,0.7); border-radius: 15px; padding: 8px; backdrop-filter: blur(10px);">
+        <button class="sort-btn active" data-sort="recent" style="flex: 1; background: transparent; border: none; border-radius: 10px; padding: 10px 15px; font-weight: 500; color: #666; transition: all 0.2s;">
+          <i class="fas fa-clock mr-2"></i> Recent
+        </button>
+        <button class="sort-btn" data-sort="popular" style="flex: 1; background: transparent; border: none; border-radius: 10px; padding: 10px 15px; font-weight: 500; color: #666; transition: all 0.2s;">
+          <i class="fas fa-fire mr-2"></i> Popular
+        </button>
+        <button class="sort-btn" data-sort="trending" style="flex: 1; background: transparent; border: none; border-radius: 10px; padding: 10px 15px; font-weight: 500; color: #666; transition: all 0.2s;">
+          <i class="fas fa-chart-line mr-2"></i> Trending
+        </button>
+      </div>
+
+      <!-- Posts Grid (Horizontal Layout) -->
+      <div id="postsFeed" class="posts-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; margin-bottom: 40px; justify-content: center;">
+        <!-- Loading state -->
+        <div class="text-center py-5" style="grid-column: 1 / -1;">
+          <div class="spinner-border text-primary" role="status">
+            <span class="sr-only">Loading...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Load More Button -->
+      <div class="load-more-container text-center" id="loadMoreContainer" style="display: none;">
+        <button id="loadMoreBtn" class="btn btn-gradient" style="background: linear-gradient(135deg, #2196f3, #9c27b0); color: white; border: none; border-radius: 25px; padding: 15px 40px; font-weight: 600; font-size: 1rem; box-shadow: 0 4px 15px rgba(33,150,243,0.3); transition: all 0.3s ease;">
+          <i class="fas fa-plus-circle mr-2"></i>Load More Posts
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post Creation Modal -->
+  <div class="modal fade" id="postModal" tabindex="-1" role="dialog" aria-labelledby="postModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="postModalLabel">Create Post</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="postForm">
+            <div class="form-group">
+              <label for="postAuthor" style="font-weight: 600; color: #333;">Display Name (optional)</label>
+              <input type="text" class="form-control" id="postAuthor" placeholder="Anonymous">
+            </div>
+            <div class="form-group">
+              <label for="postContent" style="font-weight: 600; color: #333;">What's on your mind?</label>
+              <textarea class="post-form-textarea" id="postContent" placeholder="Share your thoughts, ask a question, or offer support..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="postTags" style="font-weight: 600; color: #333;">Tags</label>
+              <input type="text" class="post-form-tags" id="postTags" placeholder="anxiety, depression, support, recovery...">
+              <small class="text-muted">Separate tags with commas</small>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="submitPost()">Post</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+
+  <!-- Enhanced Community Platform JavaScript -->
+  <script src="../scripts/community.js"></script>
+</body>
+</html>

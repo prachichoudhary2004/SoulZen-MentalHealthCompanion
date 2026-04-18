@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Peace Box - SoulZen</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Protection Guard: Redirect if not logged in -->
+    <script>
+      if (!localStorage.getItem('token')) {
+        window.location.href = './Login.html';
+      }
+    </script>
+
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../css/musicstyle.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="../Favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../Favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../Favicon/favicon-16x16.png">
+    
+    <style>
+        .enhanced-peace-box {
+            background: linear-gradient(135deg, #ffe6f2 0%, #e6f3ff 50%, #e6ffe6 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .peace-header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .peace-title {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e91e63, #9c27b0, #2196f3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .peace-subtitle {
+            font-size: 1.2rem;
+            color: #5a5475;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .music-categories {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            background: white;
+            color: #5a5475;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background: linear-gradient(135deg, #e91e63, #9c27b0);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.3);
+        }
+        
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .music-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .music-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .music-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .music-card:hover .music-image {
+            transform: scale(1.05);
+        }
+        
+        .music-content {
+            padding: 20px;
+            position: relative;
+        }
+        
+        .music-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .music-description {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .music-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .music-duration {
+            color: #9c27b0;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        
+        .play-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e91e63, #9c27b0);
+            border: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.4);
+        }
+        
+        .floating-player {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            min-width: 300px;
+        }
+        
+        .player-info {
+            flex: 1;
+        }
+        
+        .player-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .player-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .control-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: none;
+            background: #f8f9fa;
+            color: #5a5475;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .control-btn:hover {
+            background: #e91e63;
+            color: white;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .animated-home-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            background: linear-gradient(135deg, #e91e63, #9c27b0, #2196f3);
+            border-radius: 50px;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.3);
+            z-index: 1000;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .animated-home-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(233, 30, 99, 0.4);
+        }
+        
+        .home-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e91e63;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        
+        .home-text {
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .animated-home-btn:hover .home-text {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .animated-home-btn:hover .home-icon {
+            transform: rotate(360deg);
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .peace-title {
+                font-size: 2rem;
+            }
+            
+            .music-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .floating-player {
+                bottom: 20px;
+                right: 20px;
+                left: 20px;
+                min-width: auto;
+            }
+            
+            .animated-home-btn {
+                top: 20px;
+                left: 20px;
+                padding: 12px 20px;
+            }
+            
+            .home-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 16px;
+            }
+            
+            .home-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+  <div class="enhanced-peace-box">
+        <!-- Animated Home Button -->
+        <div class="animated-home-btn" onclick="window.location.href='../frontend/index.html'">
+            <div class="home-icon">
+                <i class="fas fa-home"></i>
+            </div>
+            <div class="home-text">Home</div>
+        </div>
+        <div class="peace-header">
+            <h1 class="peace-title">Peace Box</h1>
+            <p class="peace-subtitle">Music alone does wonders for our health and wellness. But if you combine music with mindfulness you create more space for the healing benefits.</p>
+        </div>
+        
+        <div class="music-categories">
+            <button class="category-btn active" data-category="all">All</button>
+            <button class="category-btn" data-category="meditation">Meditation</button>
+            <button class="category-btn" data-category="sleep">Sleep</button>
+            <button class="category-btn" data-category="focus">Focus</button>
+            <button class="category-btn" data-category="relax">Relax</button>
+        </div>
+        
+        <div class="music-grid">
+            <div class="music-card" data-category="meditation" data-title="Tomorrow" data-href="../html/tomorrow.html">
+                <img src="../Music-img/1.png" alt="Tomorrow" class="music-image">
+                <div class="music-content">
+                    <h3 class="music-title">Tomorrow</h3>
+                    <p class="music-description">Start your day with peaceful melodies that inspire hope and positivity.</p>
+                    <div class="music-meta">
+                        <span class="music-duration">15:30</span>
+                        <button class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="music-card" data-category="relax" data-title="Sunshine" data-href="../html/sunshine.html">
+                <img src="../Music-img/2.png" alt="Sunshine" class="music-image">
+                <div class="music-content">
+                    <h3 class="music-title">Sunshine</h3>
+                    <p class="music-description">Warm, uplifting tracks that bring sunshine into your heart and soul.</p>
+                    <div class="music-meta">
+                        <span class="music-duration">12:45</span>
+                        <button class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="music-card" data-category="meditation" data-title="Solitude" data-href="../html/solitude.html">
+                <img src="../Music-img/3.png" alt="Solitude" class="music-image">
+                <div class="music-content">
+                    <h3 class="music-title">Solitude</h3>
+                    <p class="music-description">Find inner peace with calming sounds perfect for quiet contemplation.</p>
+                    <div class="music-meta">
+                        <span class="music-duration">20:15</span>
+                        <button class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="music-card" data-category="focus" data-title="Happy" data-href="../html/happy.html">
+                <img src="../Music-img/4.png" alt="Happy" class="music-image">
+                <div class="music-content">
+                    <h3 class="music-title">Happy</h3>
+                    <p class="music-description">Joyful compositions that boost your mood and energy levels naturally.</p>
+                    <div class="music-meta">
+                        <span class="music-duration">10:30</span>
+                        <button class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="music-card" data-category="sleep" data-title="Dreamer" data-href="../html/dreamer.html">
+                <img src="../Music-img/5.png" alt="Dreamer" class="music-image">
+                <div class="music-content">
+                    <h3 class="music-title">Dreamer</h3>
+                    <p class="music-description">Gentle lullabies and soft melodies to guide you into peaceful dreams.</p>
+                    <div class="music-meta">
+                        <span class="music-duration">25:00</span>
+                        <button class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="music-card" data-category="meditation" data-title="Breathe" data-href="../html/breathe.html">
+                <img src="../Music-img/6.png" alt="Breathe" class="music-image">
+                <div class="music-content">
+                    <h3 class="music-title">Breathe</h3>
+                    <p class="music-description">Rhythmic tracks designed to synchronize with your breathing patterns.</p>
+                    <div class="music-meta">
+                        <span class="music-duration">18:20</span>
+                        <button class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="music-card" data-category="relax" data-title="Peace" data-href="../html/peace.html">
+                <img src="../Music-img/7.png" alt="Peace" class="music-image">
+                <div class="music-content">
+                    <h3 class="music-title">Peace</h3>
+                    <p class="music-description">Tranquil soundscapes that create a sanctuary of calm around you.</p>
+                    <div class="music-meta">
+                        <span class="music-duration">22:10</span>
+                        <button class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="music-card" data-category="relax" data-title="Calm" data-href="../html/calm.html">
+                <img src="../Music-img/8.png" alt="Calm" class="music-image">
+                <div class="music-content">
+                    <h3 class="music-title">Calm</h3>
+                    <p class="music-description">Soothing melodies that wash away stress and anxiety gently.</p>
+                    <div class="music-meta">
+                        <span class="music-duration">16:45</span>
+                        <button class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="music-card" data-category="focus" data-title="Courage" data-href="../html/courage.html">
+                <img src="../Music-img/9.png" alt="Courage" class="music-image">
+                <div class="music-content">
+                    <h3 class="music-title">Courage</h3>
+                    <p class="music-description">Empowering compositions that build confidence and inner strength.</p>
+                    <div class="music-meta">
+                        <span class="music-duration">14:20</span>
+                        <button class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Music Player -->
+        <div class="floating-player" id="musicPlayer">
+            <div class="player-info">
+                <div class="player-title" id="playerTitle">Select a track</div>
+                <div class="player-controls">
+                    <button class="control-btn" id="prevBtn">
+                        <i class="fas fa-backward"></i>
+                    </button>
+                    <button class="control-btn" id="playPauseBtn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="control-btn" id="nextBtn">
+                        <i class="fas fa-forward"></i>
+                    </button>
+                </div>
+            </div>
+            <button class="control-btn" id="closePlayer">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+<script>
+    $(document).ready(function() {
+        let currentTrack = null;
+        let isPlaying = false;
+        let currentCategory = 'all';
+        
+        // Category filtering
+        $('.category-btn').click(function() {
+            $('.category-btn').removeClass('active');
+            $(this).addClass('active');
+            currentCategory = $(this).data('category');
+            
+            if (currentCategory === 'all') {
+                $('.music-card').show();
+            } else {
+                $('.music-card').hide();
+                $(`.music-card[data-category="${currentCategory}"]`).show();
+            }
+        });
+        
+        // Music card interactions
+        $('.music-card').click(function() {
+            const title = $(this).data('title');
+            const href = $(this).data('href');
+            
+            // Update player
+            $('#playerTitle').text(title);
+            $('#musicPlayer').fadeIn();
+            
+            // Update play button
+            $('.play-btn').removeClass('pulse');
+            $(this).find('.play-btn').addClass('pulse');
+            
+            currentTrack = { title, href };
+            isPlaying = true;
+            updatePlayButton();
+            
+            // Navigate to the music page after a short delay
+            setTimeout(() => {
+                window.location.href = href;
+            }, 1000);
+        });
+        
+        // Player controls
+        $('#playPauseBtn').click(function() {
+            isPlaying = !isPlaying;
+            updatePlayButton();
+        });
+        
+        $('#closePlayer').click(function() {
+            $('#musicPlayer').fadeOut();
+            isPlaying = false;
+            updatePlayButton();
+        });
+        
+        function updatePlayButton() {
+            const icon = isPlaying ? 'fa-pause' : 'fa-play';
+            $('#playPauseBtn i').removeClass('fa-play fa-pause').addClass(icon);
+        }
+        
+        // Hover effects
+        $('.music-card').hover(
+            function() {
+                $(this).find('.music-image').css('transform', 'scale(1.05)');
+            },
+            function() {
+                $(this).find('.music-image').css('transform', 'scale(1)');
+            }
+        );
+    });
+</script>
+</body>
+</html>

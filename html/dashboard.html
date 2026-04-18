@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SoulZen - Personalized Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <script>
+    if (!localStorage.getItem('token')) {
+      window.location.href = './Login.html';
+    }
+  </script>
+
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+  <link href="../style.css" rel="stylesheet" />
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      background: #dcd7e8;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      padding-top: 80px;
+      color: #36304a;
+    }
+
+    /* Mindo Navbar */
+    .mindo-nav {
+      background: transparent;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+    .mindo-nav.scrolled {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(20px);
+      padding: 10px 40px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+    .mindo-brand {
+      display: flex; align-items: center; gap: 10px; font-weight: 400; font-size: 1.2rem; color: #36304a; text-decoration: none; letter-spacing: -0.5px;
+    }
+    .mindo-logo {
+      width: 32px; height: 32px; background: #000; border-radius: 50%; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem;
+    }
+    .mindo-menu {
+      display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.4); border-radius: 30px; padding: 5px 10px;
+    }
+    .mindo-menu-item {
+      padding: 8px 18px; border-radius: 20px; color: #5a5475; font-size: 0.85rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .mindo-menu-item:hover {
+      background: rgba(255,255,255,0.6);
+      transform: scale(1.05);
+    }
+    .mindo-menu-item.active {
+      background: white; color: #000; box-shadow: 0 4px 15px rgba(0,0,0,0.1); font-weight: 700;
+    }
+    .mindo-actions {
+      display: flex; align-items: center; gap: 15px;
+    }
+    .mindo-btn-primary {
+      background: #7b5cfa; color: white; border: none; padding: 12px 25px; border-radius: 30px; font-weight: 600; cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 8px 20px rgba(123, 92, 250, 0.2);
+    }
+    .mindo-btn-primary:hover {
+      background: #6a4ce0;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 25px rgba(123, 92, 250, 0.3);
+    }
+    .mindo-btn-primary:active {
+      transform: scale(0.95);
+    }
+
+    .emotion-tag {
+      padding: 8px 15px; background: rgba(255,255,255,0.4); border-radius: 20px; font-size: 0.8rem; color: #5a5475; cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid transparent;
+    }
+    .emotion-tag:hover {
+      background: rgba(255,255,255,0.8);
+      transform: scale(1.1);
+      color: #7b5cfa;
+    }
+    .emotion-tag.selected {
+      background: #7b5cfa; color: white; border-color: #7b5cfa;
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(123, 92, 250, 0.2);
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    .floating-anim {
+      animation: float 4s ease-in-out infinite;
+    }
+    .mindo-icon-btn {
+      width: 38px; height: 38px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; color: #5a5475; font-size: 0.9rem; border: none; cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .mindo-icon-btn:hover {
+      background: #7b5cfa;
+      color: white;
+      transform: rotate(15deg) scale(1.1);
+      box-shadow: 0 5px 15px rgba(123, 92, 250, 0.3);
+    }
+    .mindo-icon-btn:active {
+      transform: scale(0.9);
+    }
+    .nav-animated-btn {
+      background: rgba(255, 255, 255, 0.6);
+      color: #7b5cfa;
+      border: 1px solid rgba(123, 92, 250, 0.3);
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(123, 92, 250, 0.1);
+    }
+    .nav-animated-btn:hover {
+      background: #7b5cfa;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(123, 92, 250, 0.2);
+    }
+
+    /* Grid Layout */
+    .mindo-container {
+      max-width: 1400px; margin: 0 auto; padding: 0 20px;
+    }
+    .mindo-grid {
+      display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px;
+    }
+    .mindo-grid-bottom {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;
+    }
+
+    /* Cards */
+    .mindo-card {
+      background: rgba(255,255,255,0.6); backdrop-filter: blur(20px); border-radius: 24px; padding: 25px;
+      box-shadow: 0 10px 40px rgba(100,90,150,0.05); border: 1px solid rgba(255,255,255,0.8);
+      position: relative;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+      animation: fadeInUp 0.6s ease-out forwards;
+      opacity: 0;
+    }
+    .mindo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(100,90,150,0.1);
+    }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes navSlideIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mindo-menu-item, .nav-animated-btn {
+      opacity: 0;
+      animation: navSlideIn 0.5s ease-out forwards;
+    }
+    .mindo-menu-item { animation-delay: 0.2s; }
+    .nav-animated-btn:nth-child(1) { animation-delay: 0.4s; }
+    .nav-animated-btn:nth-child(2) { animation-delay: 0.6s; }
+
+    .mindo-card-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+    }
+    .mindo-card-title {
+      font-size: 1.1rem; font-weight: 400; color: #36304a; margin: 0;
+    }
+
+    /* Hero Section (Brain & Greeting) */
+    .hero-section {
+      position: relative; height: 400px; display: flex; align-items: center;
+    }
+    .hero-greeting {
+      position: absolute; top: 0; left: 0; z-index: 10;
+    }
+    .hero-greeting h1 {
+      font-weight: 300; font-size: 3rem; color: #36304a; line-height: 1.2; letter-spacing: -1px;
+    }
+    .hero-greeting h1 span { font-weight: 600; }
+    
+    .brain-image {
+      position: absolute; right: 10%; top: 50%; transform: translateY(-50%); height: 110%; z-index: 1; pointer-events: none;
+    }
+
+    /* Floating Widgets */
+    .float-widget {
+      position: absolute; background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); border-radius: 16px; padding: 15px 20px; z-index: 5;
+      box-shadow: 0 8px 25px rgba(100,90,150,0.08); border: 1px solid rgba(255,255,255,0.9);
+    }
+    .float-widget-title { font-size: 0.75rem; color: #5a5475; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .float-widget-val { font-size: 1.8rem; font-weight: 300; color: #36304a; margin: 0; display: flex; align-items: baseline; gap: 5px; }
+    .float-widget-val span { font-size: 1rem; color: #5a5475; }
+    .float-status { font-size: 0.7rem; color: #5a5475; margin-bottom: 2px; }
+
+    /* Custom Input Controls inside floating widgets */
+    .mood-slider { width: 100px; accent-color: #7b5cfa; margin-top: 5px; }
+    
+    /* Reports / History List */
+    .report-item {
+      display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.5);
+    }
+    .report-item:last-child { border-bottom: none; }
+    .report-title { font-size: 0.85rem; font-weight: 500; color: #36304a; }
+    .report-date { font-size: 0.7rem; color: #8e87a5; }
+    .report-doc { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: #36304a; }
+    .report-doc img { width: 24px; height: 24px; border-radius: 50%; }
+    .download-btn { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(123,92,250,0.3); background: transparent; color: #7b5cfa; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+    /* Upcoming Session */
+    .session-card { text-align: left; }
+    .session-title { font-size: 1.1rem; color: #36304a; margin-bottom: 30px; }
+    .session-remaining { font-size: 0.8rem; color: #5a5475; margin-bottom: 5px; }
+    .session-time { font-size: 3.5rem; font-weight: 300; color: #36304a; line-height: 1; margin-bottom: 30px; letter-spacing: -2px; }
+    .session-time span { font-size: 1.2rem; margin-left: 2px; margin-right: 8px; }
+    .session-doc-pill { background: white; border-radius: 12px; padding: 10px; display: flex; align-items: center; gap: 15px; }
+    .session-doc-pill img { width: 45px; height: 45px; border-radius: 8px; object-fit: cover; }
+
+    /* Progress Bars */
+    .path-row { margin-bottom: 25px; display: flex; align-items: center; justify-content: space-between; }
+    .path-bar-container { flex: 1; height: 45px; background: #efeaf8; border-radius: 25px; position: relative; margin-right: 15px; overflow: hidden;}
+    .path-bar-fill { height: 100%; background: #7b5cfa; border-radius: 25px; transition: width 0.5s ease; position: absolute; top: 0; left: 0;}
+    .path-label { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); font-size: 0.85rem; color: #36304a; z-index: 2; font-weight: 500;}
+    .path-pct { background: white; border-radius: 15px; padding: 5px 12px; font-size: 0.8rem; font-weight: 600; color: #36304a; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Mindo Navbar -->
+  <nav class="mindo-nav">
+    <a href="../frontend/index.html" class="mindo-brand" style="gap: 5px;">
+      <img src="../images file/pic.jpg" alt="SoulZen" style="height: 30px; border-radius: 8px;">
+      <span style="font-weight: 700; font-size: 1.3rem;">
+        <span style="color: #e91e63;">S</span><span style="color: #9c27b0;">oul</span><span style="color: #2196f3;">Zen</span>
+      </span>
+    </a>
+    
+    <div class="mindo-menu">
+      <div class="mindo-menu-item active"><i class="fas fa-th-large"></i> Dashboard</div>
+    </div>
+    
+    <div class="mindo-actions">
+      <a href="../frontend/index.html" class="nav-animated-btn"><i class="fas fa-home"></i> Home</a>
+      <a href="./profile.html" class="nav-animated-btn"><i class="fas fa-user"></i> Profile</a>
+    </div>
+  </nav>
+
+  <div class="mindo-container">
+    
+    <!-- Emotional Alert Banner -->
+    <div id="emotional-alert" style="display: none; background: rgba(255, 100, 100, 0.1); border: 1px solid rgba(255, 100, 100, 0.3); border-left: 4px solid #ff6b6b; padding: 15px 20px; border-radius: 8px; margin-bottom: 20px; margin-top: 20px; color: #d9534f; font-weight: 500; align-items: center; justify-content: space-between;">
+      <span>You've had a tough few days. Consider reaching out for support 💙</span>
+      <a href="./therapists.html" style="background: #ff6b6b; color: white; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: 600; margin-left: 15px;">Find a Therapist</a>
+    </div>
+    
+    <!-- TOP GRID -->
+    <div class="mindo-grid" style="grid-template-columns: 1fr;">
+      <!-- HERO -->
+      <div style="position: relative; width: 100%; max-width: 900px; margin: 0 auto;">
+        <div class="hero-section">
+          <div class="hero-greeting">
+            <h1>Hello, <span id="userNameSpan">Friend</span> 👋<br>How are you <br><span>feeling today?</span></h1>
+          </div>
+
+          <!-- Widget 4: Streak Tracking -->
+          <div class="float-widget" style="bottom: 10px; left: 240px; width: 140px; padding: 10px 15px;">
+            <div class="float-widget-title" style="margin-bottom: 5px;">Consistency <i class="fas fa-fire" style="color: #ff9800;"></i></div>
+            <p class="float-widget-val" style="font-size: 1.4rem;"><span id="streak-val" style="color: #36304a; font-size: 1.4rem; font-weight: 600;">0</span> <span style="font-size: 0.8rem;">day streak</span></p>
+            <div id="streak-msg" class="float-status" style="margin-top: 5px;">Keep it up!</div>
+          </div>
+          
+          <img src="../images file/brain.png" class="brain-image" alt="3D Brain">
+
+          <!-- Widget 1: Recent Check-in -->
+          <div class="float-widget floating-anim" style="bottom: 20px; left: -20px; width: 180px;">
+            <div class="float-widget-title">Mood Score <i class="fas fa-chart-line" style="color: #7b5cfa;"></i></div>
+            <div class="float-widget-val"><span id="mood-emoji">😊</span> <span id="mood-val-text">--/10</span></div>
+            <div id="mood-label" class="float-status" style="margin-top: 5px; color: #7b5cfa; font-weight: 600;">Standard</div>
+            <input type="range" id="mood-slider" min="1" max="10" value="5" class="mood-slider">
+            <button id="save-checkin-btn" class="mindo-btn-primary" style="padding: 5px 10px; font-size: 0.7rem; margin-top: 10px; width: 100%;">Save</button>
+          </div>
+
+          <!-- Widget 2: Stress Level -->
+          <div class="float-widget floating-anim" style="top: 20px; right: -80px; width: 160px; animation-delay: 1s;">
+            <div class="float-widget-title">Stress Level <i class="fas fa-heartbeat" style="color: #f44336;"></i></div>
+            <div class="float-widget-val"><span id="stress-val">--%</span></div>
+            <div id="stress-status" class="float-status">Standard</div>
+          </div>
+
+          <!-- Widget 3: Focus Power -->
+          <div class="float-widget floating-anim" style="bottom: 20px; right: -50px; width: 160px; animation-delay: 2s;">
+            <div class="float-widget-title">Focus Power <i class="fas fa-bolt" style="color: #ffb74d;"></i></div>
+            <div class="float-widget-val"><span id="focus-val">--</span> <span>mins</span></div>
+            <div id="focus-status" class="float-status">Standard</div>
+          </div>
+        </div>
+      </div>
+
+    <!-- MAIN GRID (3 Columns) -->
+    <div class="mindo-grid-bottom" style="grid-template-columns: 1fr 1fr 1fr; gap: 25px; margin-top: 30px;">
+      
+      <!-- COLUMN 1: Thought of the Day & Guided Reflection -->
+      <div style="display: flex; flex-direction: column; gap: 25px;">
+        <!-- Thought of the Day Widget -->
+        <div class="mindo-card" style="background: linear-gradient(135deg, #7b5cfa 0%, #a28efa 100%); color: white;">
+          <h4 style="font-size: 0.85rem; opacity: 0.9; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;"><i class="fas fa-lightbulb"></i> Thought of the Day</h4>
+          <p id="thought-of-the-day" style="font-size: 1.05rem; font-style: italic; font-weight: 300; line-height: 1.5; margin: 0;">"Small steps every day lead to big changes."</p>
+        </div>
+
+        <!-- Guided Reflection -->
+        <div class="mindo-card" style="flex: 1; display: flex; flex-direction: column;">
+          <div class="mindo-card-header">
+            <h3 class="mindo-card-title">Daily Reflection</h3>
+            <p style="font-size: 0.85rem; color: #8e87a5; margin: 0;">Mindful journaling</p>
+          </div>
+          
+          <div style="margin-bottom: 15px; background: rgba(123,92,250,0.05); border-left: 3px solid #7b5cfa; padding: 10px 15px; border-radius: 0 8px 8px 0;">
+            <p id="journal-prompt" style="font-size: 0.85rem; color: #5a5475; margin: 0; font-weight: 500;">What is one thing you are grateful for today?</p>
+          </div>
+
+          <div style="margin-bottom: 20px; flex: 1;">
+            <textarea id="journal-text" style="width: 100%; height: 100%; border: 1px solid rgba(123,92,250,0.2); border-radius: 12px; padding: 15px; min-height: 130px; resize: none; outline: none; background: rgba(255,255,255,0.6); color: #36304a; font-family: inherit; font-size: 0.9rem;" placeholder="Start writing here..."></textarea>
+          </div>
+
+          <button id="save-full-checkin-btn" style="background: white; color: #7b5cfa; border: 1px solid #7b5cfa; border-radius: 12px; padding: 12px 30px; font-weight: 600; width: 100%; transition: all 0.3s; cursor: pointer; margin-top: auto;">Save Reflection</button>
+        </div>
+      </div>
+
+      <!-- COLUMN 2: Habits & Progress -->
+      <div style="display: flex; flex-direction: column; gap: 25px;">
+        <!-- Habit Tracker -->
+        <div class="mindo-card">
+          <div class="mindo-card-header" style="margin-bottom: 15px;">
+            <h3 class="mindo-card-title">Habits</h3>
+            <button id="save-habits-btn" style="background: white; border: 1px solid rgba(123,92,250,0.3); border-radius: 8px; padding: 4px 12px; font-size: 0.8rem; color: #7b5cfa; cursor: pointer;">Save</button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 15px;">
+            
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <span style="font-size: 0.85rem; color: #5a5475;"><i class="fas fa-bed"></i> Sleep</span>
+                <div>
+                  <span id="sleep-feedback" style="font-size: 0.75rem; color: #8e87a5; margin-right: 5px;"></span>
+                  <span id="sleep-val-display" style="font-size: 0.85rem; font-weight: 600; color: #7b5cfa;">6 hr</span>
+                </div>
+              </div>
+              <input type="range" id="habit-sleep" min="0" max="12" step="1" value="6" class="habit-slider">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <span style="font-size: 0.85rem; color: #5a5475;"><i class="fas fa-glass-water"></i> Water</span>
+                <div>
+                  <span id="water-feedback" style="font-size: 0.75rem; color: #8e87a5; margin-right: 5px;"></span>
+                  <span id="water-val-display" style="font-size: 0.85rem; font-weight: 600; color: #7b5cfa;">4 gl</span>
+                </div>
+              </div>
+              <input type="range" id="habit-water" min="0" max="15" step="1" value="4" class="habit-slider">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <span style="font-size: 0.85rem; color: #5a5475;"><i class="fas fa-running"></i> Activity</span>
+                <div>
+                  <span id="activity-feedback" style="font-size: 0.75rem; color: #8e87a5; margin-right: 5px;"></span>
+                  <span id="activity-val-display" style="font-size: 0.85rem; font-weight: 600; color: #7b5cfa;">30 min</span>
+                </div>
+              </div>
+              <input type="range" id="habit-activity" min="0" max="120" step="5" value="30" class="habit-slider">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <span style="font-size: 0.85rem; color: #5a5475;"><i class="fas fa-om"></i> Meditate</span>
+                <div>
+                  <span id="meditation-feedback" style="font-size: 0.75rem; color: #8e87a5; margin-right: 5px;"></span>
+                  <span id="meditation-val-display" style="font-size: 0.85rem; font-weight: 600; color: #7b5cfa;">10 min</span>
+                </div>
+              </div>
+              <input type="range" id="habit-meditation" min="0" max="60" step="5" value="10" class="habit-slider">
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Goal Progress Card -->
+        <div class="mindo-card" style="flex: 1; display: flex; flex-direction: column;">
+          <div class="mindo-card-header">
+            <h3 class="mindo-card-title">Goal Progress</h3>
+            <span style="font-size: 1.2rem; font-weight: 600; color: #7b5cfa;" id="overall-pct">0%</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
+            <div class="goal-row">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.8rem; color: #5a5475;">
+                <span>Meditation</span>
+                <span id="path-med-pct">0%</span>
+              </div>
+              <div style="height: 8px; background: rgba(123,92,250,0.1); border-radius: 4px; overflow: hidden;">
+                <div id="path-med-fill" style="width: 0%; height: 100%; background: #7b5cfa; transition: width 0.5s;"></div>
+              </div>
+            </div>
+
+            <div class="goal-row">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.8rem; color: #5a5475;">
+                <span>Exercise</span>
+                <span id="path-exc-pct">0%</span>
+              </div>
+              <div style="height: 8px; background: rgba(123,92,250,0.1); border-radius: 4px; overflow: hidden;">
+                <div id="path-exc-fill" style="width: 0%; height: 100%; background: #7b5cfa; transition: width 0.5s;"></div>
+              </div>
+            </div>
+
+            <div class="goal-row">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.8rem; color: #5a5475;">
+                <span>Sleep</span>
+                <span id="path-slp-pct">0%</span>
+              </div>
+              <div style="height: 8px; background: rgba(123,92,250,0.1); border-radius: 4px; overflow: hidden;">
+                <div id="path-slp-fill" style="width: 0%; height: 100%; background: #7b5cfa; transition: width 0.5s;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Small Wins Card -->
+        <div class="mindo-card" style="display: flex; flex-direction: column;">
+          <div class="mindo-card-header">
+            <h3 class="mindo-card-title">Daily Small Wins</h3>
+            <p style="font-size: 0.85rem; color: #8e87a5; margin: 0;">Self-care checklist</p>
+          </div>
+          
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 15px;">
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; margin: 0;">
+              <input type="checkbox" style="width: 18px; height: 18px; accent-color: #7b5cfa;">
+              <span style="font-size: 0.85rem; color: #36304a;">Drank enough water</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; margin: 0;">
+              <input type="checkbox" style="width: 18px; height: 18px; accent-color: #7b5cfa;">
+              <span style="font-size: 0.85rem; color: #36304a;">Step outside for fresh air</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; margin: 0;">
+              <input type="checkbox" style="width: 18px; height: 18px; accent-color: #7b5cfa;">
+              <span style="font-size: 0.85rem; color: #36304a;">10 mins digital detox</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; margin: 0;">
+              <input type="checkbox" style="width: 18px; height: 18px; accent-color: #7b5cfa;">
+              <span style="font-size: 0.85rem; color: #36304a;">Did something for myself</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMN 3: AI Insights -->
+      <div class="mindo-card" style="display: flex; flex-direction: column;">
+        <h3 class="mindo-card-title" style="margin-bottom: 25px; font-size: 1.3rem;">Insights & Analysis <i class="fas fa-chart-line" style="color: #7b5cfa; margin-left: 5px;"></i></h3>
+        
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 20px;">
+          
+          <!-- Mood Graph (Top) -->
+          <div style="flex: 1; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <h4 style="font-size: 0.9rem; color: #36304a; margin: 0; display: flex; align-items: center; gap: 8px;"><i class="fas fa-calendar-week" style="color: #7b5cfa;"></i> Mood Trend</h4>
+              <div style="display: flex; gap: 5px; background: rgba(123,92,250,0.1); padding: 2px; border-radius: 6px;">
+                <button id="chart-daily-btn" style="background: white; color: #7b5cfa; border: none; border-radius: 4px; padding: 2px 8px; font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: all 0.2s;">Daily</button>
+                <button id="chart-weekly-btn" style="background: transparent; color: #5a5475; border: none; border-radius: 4px; padding: 2px 8px; font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: all 0.2s;">Weekly</button>
+              </div>
+            </div>
+            <div style="background: rgba(255,255,255,0.5); border-radius: 12px; padding: 10px; height: 200px; position: relative;">
+              <canvas id="weeklyMoodChart" style="width: 100%; height: 100%;"></canvas>
+            </div>
+            <div id="graph-insight" style="font-size: 0.8rem; color: #5a5475; text-align: center; margin-top: 8px; font-style: italic;">Log data to see your weekly trend.</div>
+          </div>
+
+          <!-- Behavior Insights (Middle) -->
+          <div>
+            <h4 style="font-size: 0.9rem; color: #36304a; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;"><i class="fas fa-search" style="color: #7b5cfa;"></i> Behavior Insights</h4>
+            <div id="behavior-insights-container" style="background: rgba(255,255,255,0.4); border: 1px solid rgba(123,92,250,0.2); border-left: 4px solid #7b5cfa; padding: 15px; border-radius: 8px 12px 12px 8px; font-size: 0.85rem; color: #36304a; line-height: 1.5; display: flex; flex-direction: column; gap: 8px;">
+              <em>Analyzing relationships between your habits and mood...</em>
+            </div>
+          </div>
+
+          <!-- Smart Recommendations (Bottom) -->
+          <div>
+            <h4 style="font-size: 0.9rem; color: #36304a; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;"><i class="fas fa-magic" style="color: #7b5cfa;"></i> Smart Recommendations</h4>
+            <div id="recommendations-container" style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="background: white; border: 1px solid rgba(123,92,250,0.2); padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <div style="font-weight: 600; font-size: 0.85rem; color: #36304a; margin-bottom: 4px;">Log your mood</div>
+                  <div style="font-size: 0.75rem; color: #5a5475;">We need your data to suggest personalized actions.</div>
+                </div>
+                <button style="background: #efeaf8; color: #7b5cfa; border: none; border-radius: 6px; padding: 6px 12px; font-size: 0.75rem; font-weight: 600; cursor: pointer;">Start</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <style>
+    .emotion-tag.selected { background: #7b5cfa !important; color: white !important; border-color: #7b5cfa !important; }
+    .habit-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 5px;
+      background: rgba(123, 92, 250, 0.2);
+      outline: none;
+    }
+    .habit-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #7b5cfa;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(123, 92, 250, 0.4);
+    }
+  </style>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="../scripts/dashboard.js"></script>
+  <script>
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', function() {
+      const nav = document.querySelector('.mindo-nav');
+      if (window.scrollY > 20) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+  </script>
+  <script src="../scripts/chatbot-widget.js"></script>
+</body>
+</html>

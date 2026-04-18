@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articles - SoulZen</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="../style.css" rel="stylesheet" />
+</head>
+<body>
+  <!-- Modern Navbar with Dark Text -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav" style="background: linear-gradient(135deg, #ffe6f2 0%, #e6f3ff 50%, #e6ffe6 100%); border: none; box-shadow: 0 1px 10px rgba(255,182,193,0.2); transition: all 0.3s ease; z-index: 1000; height: 60px;">
+    <div class="container-fluid px-4">
+      <!-- Brand -->
+      <a class="navbar-brand d-flex align-items-center" href="../frontend/index.html" style="font-weight: 600; font-size: 1.4rem; color: #2c3e50; text-decoration: none; letter-spacing: 1px;">
+        <img src="../images file/pic.jpg" alt="SoulZen" style="height: 25px; margin-right: 8px; border-radius: 12px; opacity: 0.8;">
+        <span style="color: #e91e63;">S</span><span style="color: #9c27b0;">oul</span><span style="color: #2196f3;">Zen</span>
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" style="border: none; padding: 2px 6px;">
+        <span style="color: #2c3e50; font-size: 1.2rem;"><i class="fas fa-bars"></i></span>
+      </button>
+
+      <!-- Navigation -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto align-items-center" style="gap: 8px;">
+          <li class="nav-item">
+            <a class="nav-link" href="../frontend/index.html#hero" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../frontend/index.html#about" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              About
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../frontend/index.html#feature" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Features
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./music.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Peace Box
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./games.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Games
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./therapists.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Therapists
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./diary.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Journal
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./yoga.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Yoga
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./articles.html" style="color: #e91e63; font-weight: 600; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 2px solid #e91e63;">
+              Articles
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./learning.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Learn
+            </a>
+          </li>
+          
+          <!-- Auth Section -->
+          <li class="nav-item d-flex align-items-center" style="margin-left: 12px;">
+            <a href="./Login.html" class="nav-link" style="color: #4caf50; font-weight: 600; font-size: 0.85rem; padding: 4px 8px; transition: all 0.3s ease;">
+              Login
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+  <script src="../scripts/auth-ui.js"></script>
+  <!-- Navbar ends -->
+
+  <!-- Enhanced Articles Section -->
+  <div class="container" style="margin-top: 80px; max-width: 1200px;">
+    <!-- Hero Section -->
+    <div class="text-center mb-5" style="background: linear-gradient(135deg, #ffe6f2 0%, #e6f3ff 50%, #e6ffe6 100%); padding: 60px 30px; border-radius: 20px; margin-bottom: 50px;">
+      <h1 style="color: #2c3e50; font-weight: 700; font-size: 2.5rem; margin-bottom: 15px;">Mental Health Articles</h1>
+      <p style="color: #34495e; font-size: 1.2rem; max-width: 600px; margin: 0 auto;">Discover curated content to support your wellness journey and deepen your understanding of mental health.</p>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <div class="row mb-4 align-items-center">
+      <div class="col-lg-6 col-md-8 mb-3 mb-md-0">
+        <div class="input-group">
+          <input type="text" id="articleSearch" class="form-control" placeholder="Search articles..." style="border-radius: 25px 0 0 25px; border: 2px solid #e6f3ff; padding: 12px 20px; font-size: 0.95rem;">
+          <div class="input-group-append">
+            <button class="btn" type="button" style="background: linear-gradient(135deg, #e91e63 0%, #9c27b0 100%); color: white; border: none; border-radius: 0 25px 25px 0; padding: 12px 25px;">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-4 text-md-end">
+        <div class="btn-group flex-wrap justify-content-md-end" role="group">
+          <button type="button" class="btn category-btn active" data-category="all" style="background: linear-gradient(135deg, #e91e63 0%, #9c27b0 100%); color: white; border: none; border-radius: 20px; padding: 8px 16px; margin: 2px; font-size: 0.85rem;">All</button>
+          <button type="button" class="btn category-btn" data-category="anxiety" style="background: #f0f0f0; color: #2c3e50; border: none; border-radius: 20px; padding: 8px 16px; margin: 2px; font-size: 0.85rem;">Anxiety</button>
+          <button type="button" class="btn category-btn" data-category="depression" style="background: #f0f0f0; color: #2c3e50; border: none; border-radius: 20px; padding: 8px 16px; margin: 2px; font-size: 0.85rem;">Depression</button>
+          <button type="button" class="btn category-btn" data-category="wellness" style="background: #f0f0f0; color: #2c3e50; border: none; border-radius: 20px; padding: 8px 16px; margin: 2px; font-size: 0.85rem;">Wellness</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Article -->
+    <div class="row mb-5">
+      <div class="col-lg-8 mb-4 mb-lg-0">
+        <div class="card border-0 shadow-lg" style="border-radius: 20px; overflow: hidden; height: 100%;">
+          <img src="../images file/carousel_image_1_modified.jpeg" class="card-img-top" alt="Featured Article" style="height: 350px; object-fit: cover;">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center mb-3">
+              <span class="badge" style="background: linear-gradient(135deg, #e91e63 0%, #9c27b0 100%); color: white; padding: 6px 12px; border-radius: 15px; font-size: 0.8rem;">Featured</span>
+              <span class="ml-3 text-muted" style="font-size: 0.9rem;"><i class="far fa-clock"></i> 5 min read</span>
+            </div>
+            <h2 class="card-title" style="color: #2c3e50; font-weight: 700; margin-bottom: 15px; font-size: 1.5rem;">Too much sitting could hurt mental health</h2>
+            <p class="card-text" style="color: #34495e; line-height: 1.6; margin-bottom: 20px;">Recent studies show that prolonged sitting time is associated with increased risk of mental health issues. Learn how movement and physical activity can protect your psychological wellbeing.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <a href="https://www.sciencenewsforstudents.org/article/too-much-sitting-could-hurt-mental-health" target="_blank" class="btn" style="background: linear-gradient(135deg, #e91e63 0%, #9c27b0 100%); color: white; border: none; border-radius: 25px; padding: 12px 30px; font-weight: 600;">Read Full Article</a>
+              <div class="social-share">
+                <a href="#" class="mr-2" style="color: #e91e63; font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="mr-2" style="color: #2196f3; font-size: 1.2rem;"><i class="fab fa-twitter"></i></a>
+                <a href="#" style="color: #4caf50; font-size: 1.2rem;"><i class="fas fa-share-alt"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card border-0 shadow" style="border-radius: 20px; padding: 25px; background: linear-gradient(135deg, #fff0f5 0%, #ffe6f2 100%); height: 100%;">
+          <h4 style="color: #2c3e50; font-weight: 700; margin-bottom: 20px; font-size: 1.2rem;">Quick Stats</h4>
+          <div class="mb-4">
+            <div class="d-flex justify-content-between mb-3">
+              <span style="color: #34495e; font-weight: 500;">Total Articles</span>
+              <span style="color: #e91e63; font-weight: 600; font-size: 1.1rem;">15+</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+              <span style="color: #34495e; font-weight: 500;">Categories</span>
+              <span style="color: #2196f3; font-weight: 600; font-size: 1.1rem;">6</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+              <span style="color: #34495e; font-weight: 500;">Expert Authors</span>
+              <span style="color: #4caf50; font-weight: 600; font-size: 1.1rem;">8</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span style="color: #34495e; font-weight: 500;">Updated Weekly</span>
+              <span style="color: #9c27b0; font-weight: 600; font-size: 1.1rem;">Yes</span>
+            </div>
+          </div>
+          <hr style="border-color: rgba(233,30,99,0.2);">
+          <h5 style="color: #2c3e50; font-weight: 600; margin-bottom: 15px; font-size: 1.1rem;">Popular Topics</h5>
+          <div class="d-flex flex-wrap">
+            <span class="badge" style="background: #f0f0f0; color: #2c3e50; padding: 6px 12px; border-radius: 15px; font-size: 0.8rem; margin: 3px;">Anxiety</span>
+            <span class="badge" style="background: #f0f0f0; color: #2c3e50; padding: 6px 12px; border-radius: 15px; font-size: 0.8rem; margin: 3px;">Mindfulness</span>
+            <span class="badge" style="background: #f0f0f0; color: #2c3e50; padding: 6px 12px; border-radius: 15px; font-size: 0.8rem; margin: 3px;">Depression</span>
+            <span class="badge" style="background: #f0f0f0; color: #2c3e50; padding: 6px 12px; border-radius: 15px; font-size: 0.8rem; margin: 3px;">Sleep</span>
+            <span class="badge" style="background: #f0f0f0; color: #2c3e50; padding: 6px 12px; border-radius: 15px; font-size: 0.8rem; margin: 3px;">Stress</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Articles Grid -->
+    <div class="row" id="articlesGrid">
+      <div class="col-lg-4 col-md-6 mb-4 article-item" data-category="anxiety">
+        <div class="card h-100 border-0 shadow" style="border-radius: 15px; overflow: hidden; transition: all 0.3s ease;">
+          <img src="../images file/carousel_image_2_modified.png" class="card-img-top" alt="Article" style="height: 200px; object-fit: cover;">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center mb-2">
+              <span class="badge" style="background: #e6f3ff; color: #2196f3; padding: 4px 8px; border-radius: 10px; font-size: 0.75rem;">Anxiety</span>
+              <span class="ml-auto text-muted" style="font-size: 0.8rem;"><i class="far fa-clock"></i> 3 min</span>
+            </div>
+            <h5 class="card-title" style="color: #2c3e50; font-weight: 600; margin-bottom: 10px; font-size: 1.1rem;">Mental Health Disorders and Children</h5>
+            <p class="card-text" style="color: #34495e; font-size: 0.9rem; line-height: 1.5; margin-bottom: 15px;">Understanding early signs and intervention strategies for children's mental health.</p>
+            <a href="https://www.news-medical.net/health/Mental-Health-Disorders-and-Children.aspx" target="_blank" class="btn btn-sm" style="background: linear-gradient(135deg, #2196f3 0%, #9c27b0 100%); color: white; border: none; border-radius: 15px; padding: 6px 16px; font-weight: 600;">Read More</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4 article-item" data-category="wellness">
+        <div class="card h-100 border-0 shadow" style="border-radius: 15px; overflow: hidden; transition: all 0.3s ease;">
+          <img src="../images file/carousel_image_3_modified.png" class="card-img-top" alt="Article" style="height: 200px; object-fit: cover;">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center mb-2">
+              <span class="badge" style="background: #e6ffe6; color: #4caf50; padding: 4px 8px; border-radius: 10px; font-size: 0.75rem;">Wellness</span>
+              <span class="ml-auto text-muted" style="font-size: 0.8rem;"><i class="far fa-clock"></i> 4 min</span>
+            </div>
+            <h5 class="card-title" style="color: #2c3e50; font-weight: 600; margin-bottom: 10px; font-size: 1.1rem;">The State Of Mental Health In America</h5>
+            <p class="card-text" style="color: #34495e; font-size: 0.9rem; line-height: 1.5; margin-bottom: 15px;">Comprehensive overview of mental health trends and statistics across the United States.</p>
+            <a href="https://mhanational.org/issues/state-mental-health-america" target="_blank" class="btn btn-sm" style="background: linear-gradient(135deg, #4caf50 0%, #2196f3 100%); color: white; border: none; border-radius: 15px; padding: 6px 16px; font-weight: 600;">Read More</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4 article-item" data-category="wellness">
+        <div class="card h-100 border-0 shadow" style="border-radius: 15px; overflow: hidden; transition: all 0.3s ease;">
+          <img src="../images file/carousel_image_4_modified.jpeg" class="card-img-top" alt="Article" style="height: 200px; object-fit: cover;">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center mb-2">
+              <span class="badge" style="background: #e6f7ff; color: #2196f3; padding: 4px 8px; border-radius: 10px; font-size: 0.75rem;">Health</span>
+              <span class="ml-auto text-muted" style="font-size: 0.8rem;"><i class="far fa-clock"></i> 5 min</span>
+            </div>
+            <h5 class="card-title" style="color: #2c3e50; font-weight: 600; margin-bottom: 10px; font-size: 1.1rem;">Connection Between Mental and Physical Health</h5>
+            <p class="card-text" style="color: #34495e; font-size: 0.9rem; line-height: 1.5; margin-bottom: 15px;">Exploring the vital link between physical wellbeing and mental health outcomes.</p>
+            <a href="https://hside.org/link-between-physical-and-mental-health/" target="_blank" class="btn btn-sm" style="background: linear-gradient(135deg, #2196f3 0%, #9c27b0 100%); color: white; border: none; border-radius: 15px; padding: 6px 16px; font-weight: 600;">Read More</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4 article-item" data-category="wellness">
+        <div class="card h-100 border-0 shadow" style="border-radius: 15px; overflow: hidden; transition: all 0.3s ease;">
+          <img src="../images file/carousel_image_5_modified.jpg" class="card-img-top" alt="Article" style="height: 200px; object-fit: cover;">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center mb-2">
+              <span class="badge" style="background: #fff0f5; color: #e91e63; padding: 4px 8px; border-radius: 10px; font-size: 0.75rem;">Tips</span>
+              <span class="ml-auto text-muted" style="font-size: 0.8rem;"><i class="far fa-clock"></i> 6 min</span>
+            </div>
+            <h5 class="card-title" style="color: #2c3e50; font-weight: 600; margin-bottom: 10px; font-size: 1.1rem;">10 Top Tips for Good Mental Health</h5>
+            <p class="card-text" style="color: #34495e; font-size: 0.9rem; line-height: 1.5; margin-bottom: 15px;">Practical strategies and daily habits to maintain optimal mental wellbeing.</p>
+            <a href="https://www.nhs.uk/every-mind-matters/" target="_blank" class="btn btn-sm" style="background: linear-gradient(135deg, #e91e63 0%, #9c27b0 100%); color: white; border: none; border-radius: 15px; padding: 6px 16px; font-weight: 600;">Read More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Load More Button -->
+    <div class="text-center mt-5 mb-5">
+      <button id="loadMoreBtn" class="btn" style="background: linear-gradient(135deg, #4caf50 0%, #2196f3 100%); color: white; border: none; border-radius: 25px; padding: 12px 40px; font-weight: 600; font-size: 1rem;">Load More Articles</button>
+    </div>
+  </div>
+
+  <script src="../scripts/api.js"></script>
+  <script src="../scripts/chatbot-widget.js"></script>
+  
+  <!-- Articles Page JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Category filtering functionality
+      const categoryBtns = document.querySelectorAll('.category-btn');
+      const articleItems = document.querySelectorAll('.article-item');
+      const searchInput = document.getElementById('articleSearch');
+      
+      // Category filter
+      categoryBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          // Update active button
+          categoryBtns.forEach(b => {
+            b.classList.remove('active');
+            b.style.background = '#f0f0f0';
+            b.style.color = '#2c3e50';
+          });
+          this.classList.add('active');
+          this.style.background = 'linear-gradient(135deg, #e91e63 0%, #9c27b0 100%)';
+          this.style.color = 'white';
+          
+          // Filter articles
+          const category = this.dataset.category;
+          filterArticles(category);
+        });
+      });
+      
+      // Search functionality
+      searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        filterArticles('all', searchTerm);
+      });
+      
+      function filterArticles(category, searchTerm = '') {
+        articleItems.forEach(item => {
+          const itemCategory = item.dataset.category;
+          const title = item.querySelector('.card-title').textContent.toLowerCase();
+          const description = item.querySelector('.card-text').textContent.toLowerCase();
+          
+          const matchesCategory = category === 'all' || itemCategory === category;
+          const matchesSearch = searchTerm === '' || 
+                              title.includes(searchTerm) || 
+                              description.includes(searchTerm);
+          
+          if (matchesCategory && matchesSearch) {
+            item.style.display = 'block';
+            // Add fade-in animation
+            item.style.opacity = '0';
+            setTimeout(() => {
+              item.style.transition = 'opacity 0.3s ease';
+              item.style.opacity = '1';
+            }, 10);
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      }
+      
+      // Load more functionality
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+      let articlesLoaded = 4;
+      
+      loadMoreBtn.addEventListener('click', function() {
+        // Simulate loading more articles
+        this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+        this.disabled = true;
+        
+        setTimeout(() => {
+          // Add more articles (in real app, this would fetch from API)
+          addMoreArticles();
+          this.innerHTML = 'Load More Articles';
+          this.disabled = false;
+          articlesLoaded += 2;
+          
+          if (articlesLoaded >= 8) {
+            this.style.display = 'none';
+          }
+        }, 1000);
+      });
+      
+      function addMoreArticles() {
+        const newArticles = [
+          {
+            category: 'depression',
+            image: '../images file/article1.jpg',
+            title: 'Understanding Depression',
+            description: 'Learn about the signs, symptoms, and treatment options for depression.',
+            readTime: '7 min',
+            link: '#'
+          },
+          {
+            category: 'wellness',
+            image: '../images file/article2.jpg',
+            title: 'Mindfulness Techniques',
+            description: 'Discover practical mindfulness exercises to reduce stress and improve focus.',
+            readTime: '5 min',
+            link: '#'
+          }
+        ];
+        
+        const articlesGrid = document.getElementById('articlesGrid');
+        
+        newArticles.forEach((article, index) => {
+          const articleHtml = `
+            <div class="col-md-6 col-lg-4 mb-4 article-item" data-category="${article.category}" style="display: none;">
+              <div class="card h-100 border-0 shadow" style="border-radius: 15px; overflow: hidden; transition: all 0.3s ease;">
+                <img src="${article.image}" class="card-img-top" alt="Article" style="height: 200px; object-fit: cover;">
+                <div class="card-body p-4">
+                  <div class="d-flex align-items-center mb-2">
+                    <span class="badge" style="background: #ffe6f2; color: #e91e63; padding: 4px 8px; border-radius: 10px; font-size: 0.75rem;">${article.category}</span>
+                    <span class="ml-auto text-muted" style="font-size: 0.8rem;"><i class="far fa-clock"></i> ${article.readTime}</span>
+                  </div>
+                  <h5 class="card-title" style="color: #2c3e50; font-weight: 600; margin-bottom: 10px;">${article.title}</h5>
+                  <p class="card-text" style="color: #34495e; font-size: 0.9rem; line-height: 1.5;">${article.description}</p>
+                  <a href="${article.link}" class="btn btn-sm" style="background: linear-gradient(135deg, #e91e63 0%, #9c27b0 100%); color: white; border: none; border-radius: 15px; padding: 6px 16px; font-weight: 600;">Read More</a>
+                </div>
+              </div>
+            </div>
+          `;
+          
+          articlesGrid.insertAdjacentHTML('beforeend', articleHtml);
+          
+          // Show the new article with animation
+          setTimeout(() => {
+            const newElement = articlesGrid.lastElementChild;
+            newElement.style.display = 'block';
+            newElement.style.opacity = '0';
+            setTimeout(() => {
+              newElement.style.transition = 'opacity 0.5s ease';
+              newElement.style.opacity = '1';
+            }, 10);
+          }, index * 200);
+        });
+      }
+      
+      // Social share functionality
+      const socialLinks = document.querySelectorAll('.social-share a');
+      socialLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          // In a real app, this would open share dialogs
+          alert('Share functionality would be implemented here!');
+        });
+      });
+      
+      // Add hover effects to cards
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          this.style.transform = 'translateY(-5px)';
+          this.style.boxShadow = '0 15px 30px rgba(0,0,0,0.15)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+          this.style.transform = 'translateY(0)';
+          this.style.boxShadow = '';
+        });
+      });
+    });
+  </script>
+  <!-- Light Footer with Dark Text -->
+  <footer style="background: 
+  radial-gradient(circle at 70% 20%, #a8e6a3 0%, transparent 40%),
+  radial-gradient(circle at 85% 60%, #7ec8e3 0%, transparent 45%),
+  radial-gradient(circle at 60% 80%, #bde5b8 0%, transparent 40%),
+  linear-gradient(135deg, #d9c6e3 0%, #cfd8d3 40%, #c3e6cb 70%, #7ec8e3 100%); color: #2c3e50; padding: 30px 0 15px; border-top: 1px solid rgba(255,182,193,0.2);">
+    <div class="container">
+      <div class="row">
+        <!-- About Section -->
+        <div class="col-lg-4 col-md-6 mb-3">
+          <h5 style="color: #e91e63; font-weight: 600; margin-bottom: 15px; font-size: 1.1rem;">SoulZen</h5>
+          <p style="color: #34495e; font-weight: 400; font-size: 0.9rem;">Your gentle companion for mental wellness and inner peace.</p>
+          <div class="mt-2">
+            <a href="../frontend/index.html#hero" class="btn" style="background: linear-gradient(135deg, #e91e63 0%, #9c27b0 100%); color: white; border: none; border-radius: 15px; padding: 8px 20px; font-size: 0.9rem; font-weight: 600;">Start Journey</a>
+          </div>
+        </div>
+        
+        <!-- Quick Links -->
+        <div class="col-lg-2 col-md-6 mb-3">
+          <h6 style="color: #2196f3; font-weight: 600; margin-bottom: 12px; font-size: 0.95rem;">Explore</h6>
+          <ul class="list-unstyled">
+            <li class="mb-1"><a href="./diary.html" style="color: #34495e; text-decoration: none; font-size: 0.85rem; font-weight: 400;">Journal</a></li>
+            <li class="mb-1"><a href="./pomodoro.html" style="color: #34495e; text-decoration: none; font-size: 0.85rem; font-weight: 400;">Timer</a></li>
+            <li class="mb-1"><a href="./games.html" style="color: #34495e; text-decoration: none; font-size: 0.85rem; font-weight: 400;">Games</a></li>
+            <li class="mb-1"><a href="./therapists.html" style="color: #34495e; text-decoration: none; font-size: 0.85rem; font-weight: 400;">Therapists</a></li>
+          </ul>
+        </div>
+        
+        <!-- Resources -->
+        <div class="col-lg-3 col-md-6 mb-3">
+          <h6 style="color: #4caf50; font-weight: 600; margin-bottom: 12px; font-size: 0.95rem;">Resources</h6>
+          <ul class="list-unstyled">
+            <li class="mb-1"><a href="./music.html" style="color: #34495e; text-decoration: none; font-size: 0.85rem; font-weight: 400;">Music</a></li>
+            <li class="mb-1"><a href="./yoga.html" style="color: #34495e; text-decoration: none; font-size: 0.85rem; font-weight: 400;">Yoga</a></li>
+            <li class="mb-1"><a href="./quiz.html" style="color: #34495e; text-decoration: none; font-size: 0.85rem; font-weight: 400;">Quiz</a></li>
+            <li class="mb-1"><a href="./blog.html" style="color: #34495e; text-decoration: none; font-size: 0.85rem; font-weight: 400;">Blog</a></li>
+          </ul>
+        </div>
+        
+        <!-- Emergency SOS Button -->
+        <div class="col-lg-3 col-md-6 mb-3 text-center">
+          <div class="sos-container" style="background: rgba(255,255,255,0.7); border-radius: 12px; padding: 15px; backdrop-filter: blur(5px);">
+            <h6 style="color: #e91e63; font-weight: 600; margin-bottom: 10px; font-size: 0.95rem;">Need Support?</h6>
+            <button onclick="showSOSModal()" class="btn" style="background: linear-gradient(135deg, #e91e63 0%, #9c27b0 100%); color: white; border: none; border-radius: 20px; padding: 10px 25px; font-weight: 600; font-size: 0.9rem; box-shadow: 0 4px 15px rgba(233,30,99,0.3);">
+              <i class="fas fa-heart me-2"></i> Get Help
+            </button>
+            <p class="mt-2 small" style="color: #34495e; font-weight: 400; font-size: 0.8rem;">24/7 Support Available</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Social Media & Copyright -->
+      <div class="row mt-3 pt-3 border-top" style="border-color: rgba(255,182,193,0.2) !important;">
+        <div class="col-md-6">
+          <div class="social-links">
+            <a href="#" class="me-2" style="color: #e91e63; font-size: 1.2rem; margin-right: 12px;"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="me-2" style="color: #2196f3; font-size: 1.2rem; margin-right: 12px;"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="me-2" style="color: #4caf50; font-size: 1.2rem; margin-right: 12px;"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="me-2" style="color: #9c27b0; font-size: 1.2rem; margin-right: 12px;"><i class="fab fa-twitter"></i></a>
+            <a href="#" style="color: #e91e63; font-size: 1.2rem;"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p style="color: #34495e; font-weight: 400; font-size: 0.9rem; margin: 0;"></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SOS Modal -->
+  <div class="modal fade" id="sosModal" tabindex="-1" role="dialog" aria-labelledby="sosModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content" style="background: linear-gradient(135deg, #ffe6f0 0%, #fff0f5 100%); border: none; border-radius: 20px;">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="sosModalLabel" style="color: #343148;">
+            <i class="fas fa-heartbeat text-danger"></i> Emergency Support
+          </h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <h6 style="color: #343148; margin-bottom: 15px;">Grounding Exercise:</h6>
+          <ol style="color: #666;">
+            <li><strong>Look</strong> at 5 things around you</li>
+            <li><strong>Touch</strong> 4 things you can feel</li>
+            <li><strong>Listen</strong> to 3 sounds you hear</li>
+            <li><strong>Smell</strong> 2 things you can smell</li>
+            <li><strong>Taste</strong> 1 thing you can taste</li>
+          </ol>
+          
+          <hr style="border-color: rgba(0,0,0,0.1);">
+          
+          <h6 style="color: #343148; margin-bottom: 15px;">Crisis Hotlines:</h6>
+          <div class="emergency-contacts">
+            <p style="margin-bottom: 10px;"><strong>National Suicide Prevention Lifeline:</strong><br>
+            <a href="tel:988" style="color: #ff6b9d; font-weight: bold; font-size: 1.2rem;">988</a></p>
+            <p style="margin-bottom: 10px;"><strong>Crisis Text Line:</strong><br>
+            Text HOME to <a href="sms:741741" style="color: #ff6b9d; font-weight: bold;">741741</a></p>
+            <p style="margin-bottom: 10px;"><strong>Trevor Project (LGBTQ+ Youth):</strong><br>
+            <a href="tel:1-866-488-7386" style="color: #ff6b9d; font-weight: bold;">1-866-488-7386</a></p>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Close</button>
+          <a href="./chat.html" class="btn btn-primary">Talk to Support</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showSOSModal() {
+      $('#sosModal').modal('show');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solitude - Peace Box | SoulZen</title>
+    
+    <!-- Protection Guard: Redirect if not logged in -->
+    <script>
+      if (!localStorage.getItem('token')) {
+        window.location.href = './Login.html';
+      }
+    </script>
+
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../css/solitude.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="../Favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../Favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../Favicon/favicon-16x16.png">
+    
+    <style>
+        .song-player-container {
+            height: 100vh;
+            background: linear-gradient(135deg, #e6f3ff 0%, #e6ffe6 50%, #f3e6ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .song-player-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .song-header {
+            margin-bottom: 30px;
+        }
+        
+        .song-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2196f3, #3f51b5, #673ab7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .song-subtitle {
+            color: #5a5475;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .song-visual {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 30px;
+            border-radius: 20px;
+            background: url('../Music-img/3.png');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .song-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.3), rgba(103, 58, 183, 0.3));
+            border-radius: 20px;
+        }
+        
+        .song-visual.playing::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        .song-visual.playing::before {
+            content: '\f04b';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            color: #2196f3;
+            font-size: 20px;
+        }
+        
+        .audio-controls {
+            margin: 30px 0;
+        }
+        
+        .custom-audio-player {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .audio-progress {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            margin: 15px 0;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .audio-progress-bar {
+            height: 100%;
+            background: linear-gradient(135deg, #2196f3, #3f51b5);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+        
+        .audio-time {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+        
+        .audio-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .audio-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #2196f3, #3f51b5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+        
+        .audio-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(33, 150, 243, 0.4);
+        }
+        
+        .audio-btn.secondary {
+            width: 40px;
+            height: 40px;
+            background: #f8f9fa;
+            color: #5a5475;
+            font-size: 14px;
+        }
+        
+        .audio-btn.secondary:hover {
+            background: #2196f3;
+            color: white;
+        }
+        
+        .song-info {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+        
+        .song-description {
+            color: #5a5475;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .song-meta {
+            display: flex;
+            justify-content: space-around;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        .meta-item {
+            text-align: center;
+        }
+        
+        .meta-value {
+            font-weight: 600;
+            color: #2c3e50;
+            display: block;
+            font-size: 1.1rem;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: #5a5475;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-decoration: none;
+        }
+        
+        .back-btn:hover {
+            background: #2196f3;
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .song-player-card {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            
+            .song-title {
+                font-size: 2rem;
+            }
+            
+            .song-visual {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .back-btn {
+                top: 20px;
+                left: 20px;
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="song-player-container">
+        <a href="../html/music.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        
+        <div class="song-player-card">
+            <div class="song-header">
+                <h1 class="song-title">Solitude</h1>
+                <p class="song-subtitle">Find inner peace with calming sounds for quiet contemplation</p>
+            </div>
+            
+            <div class="song-visual" id="songVisual"></div>
+            
+            <div class="audio-controls">
+                <div class="custom-audio-player">
+                    <div class="audio-time">
+                        <span id="currentTime">0:00</span>
+                        <span id="duration">20:15</span>
+                    </div>
+                    <div class="audio-progress" id="progressBar">
+                        <div class="audio-progress-bar" id="progressBarFill"></div>
+                    </div>
+                    <div class="audio-buttons">
+                        <button class="audio-btn secondary" id="prevBtn">
+                            <i class="fas fa-backward"></i>
+                        </button>
+                        <button class="audio-btn" id="playPauseBtn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="audio-btn secondary" id="nextBtn">
+                            <i class="fas fa-forward"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="song-info">
+                <p class="song-description">
+                    Find inner peace with calming sounds perfect for quiet contemplation. This meditative track combines gentle ambient tones with subtle nature sounds to create a sanctuary of tranquility around you.
+                </p>
+                <div class="song-meta">
+                    <div class="meta-item">
+                        <span class="meta-value">20:15</span>
+                        <span>Duration</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-value">Meditation</span>
+                        <span>Category</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-value">Peaceful</span>
+                        <span>Mood</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hidden audio element -->
+            <audio id="audioPlayer" preload="metadata">
+                <source src="../Music-audio/Solitude.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+<script>
+    $(document).ready(function() {
+        const audio = document.getElementById('audioPlayer');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const progressBar = document.getElementById('progressBar');
+        const progressBarFill = document.getElementById('progressBarFill');
+        const currentTimeSpan = document.getElementById('currentTime');
+        const songVisual = document.getElementById('songVisual');
+        
+        let isPlaying = false;
+        
+        // Play/Pause functionality
+        playPauseBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                audio.pause();
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                songVisual.classList.remove('playing');
+            } else {
+                audio.play();
+                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                songVisual.classList.add('playing');
+            }
+            isPlaying = !isPlaying;
+        });
+        
+        // Update progress bar
+        audio.addEventListener('timeupdate', function() {
+            const progress = (audio.currentTime / audio.duration) * 100;
+            progressBarFill.style.width = progress + '%';
+            currentTimeSpan.textContent = formatTime(audio.currentTime);
+        });
+        
+        // Set duration when metadata loads
+        audio.addEventListener('loadedmetadata', function() {
+            document.getElementById('duration').textContent = formatTime(audio.duration);
+        });
+        
+        // Progress bar click to seek
+        progressBar.addEventListener('click', function(e) {
+            const rect = progressBar.getBoundingClientRect();
+            const percent = (e.clientX - rect.left) / rect.width;
+            audio.currentTime = percent * audio.duration;
+        });
+        
+        // Previous button (go back to music page)
+        document.getElementById('prevBtn').addEventListener('click', function() {
+            window.location.href = '../html/sunshine.html';
+        });
+        
+        // Next button (go to next song)
+        document.getElementById('nextBtn').addEventListener('click', function() {
+            window.location.href = '../html/happy.html';
+        });
+        
+        // Format time helper
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${minutes}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        // Auto-advance to next song when current ends
+        audio.addEventListener('ended', function() {
+            setTimeout(() => {
+                window.location.href = '../html/happy.html';
+            }, 1000);
+        });
+    });
+</script>
+</body>
+</html>

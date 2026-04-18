@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoulZen • Profile</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet" />
+  <link href="../style.css" rel="stylesheet" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../Favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../Favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../Favicon/favicon-16x16.png">
+  <style>
+    /* Enhanced Profile Page Styles */
+    body {
+      background: linear-gradient(135deg, #ffe6f2 0%, #e6f3ff 50%, #e6ffe6 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .profile-container {
+      padding-top: 80px;
+      padding-bottom: 40px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .profile-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+      padding: 50px;
+      max-width: 800px;
+      width: 100%;
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(233, 30, 99, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #e91e63, #9c27b0, #2196f3, #4caf50);
+      animation: shimmer 3s ease-in-out infinite;
+    }
+    
+    @keyframes shimmer {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+    
+    .profile-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .profile-header h2 {
+      color: #2c3e50;
+      font-weight: 700;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #e91e63, #9c27b0, #2196f3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-fill-color: transparent;
+    }
+    
+    .profile-info {
+      background: linear-gradient(135deg, #fff0f5 0%, #ffffff 100%);
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 30px;
+      border: 1px solid #e6f3ff;
+      position: relative;
+    }
+    
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(233, 30, 99, 0.1);
+    }
+    
+    .info-label {
+      color: #2c3e50;
+      font-weight: 600;
+      font-size: 0.9rem;
+      min-width: 120px;
+    }
+    
+    .info-value {
+      color: #34495e;
+      font-size: 1rem;
+      font-weight: 500;
+      flex: 1;
+    }
+    
+    .avatar-container {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid #e91e63;
+      background: linear-gradient(135deg, #ffe6f2 0%, #fff8fa 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #e91e63;
+      font-weight: 600;
+      box-shadow: 0 8px 25px rgba(233, 30, 99, 0.2);
+    }
+    
+    .btn-logout {
+      background: linear-gradient(135deg, #e91e63 0%, #9c27b0 100%);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      padding: 12px 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .btn-logout:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(233, 30, 99, 0.4);
+      background: linear-gradient(135deg, #9c27b0 0%, #e91e63 100%);
+    }
+
+    /* Panic Button Styles */
+    .panic-button {
+      background: linear-gradient(135deg, #ff6b6b 0%, #dc3545 100%);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 40px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(220, 53, 69, 0.3);
+      position: relative;
+      overflow: hidden;
+      animation: pulse-red 2s infinite;
+      margin: 20px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panic-button:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 35px rgba(220, 53, 69, 0.5);
+      background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%);
+    }
+
+    .panic-button:active {
+      transform: translateY(-1px) scale(1.02);
+    }
+
+    @keyframes pulse-red {
+      0% {
+        box-shadow: 0 8px 25px rgba(220, 53, 69, 0.3);
+      }
+      50% {
+        box-shadow: 0 8px 40px rgba(220, 53, 69, 0.6);
+      }
+      100% {
+        box-shadow: 0 8px 25px rgba(220, 53, 69, 0.3);
+      }
+    }
+
+    .panic-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer-button 3s infinite;
+    }
+
+    @keyframes shimmer-button {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    /* Emergency Section */
+    .emergency-section {
+      background: linear-gradient(135deg, #fff0f0 0%, #ffe6e6 100%);
+      border-radius: 15px;
+      padding: 25px;
+      margin-top: 30px;
+      border: 2px solid rgba(220, 53, 69, 0.2);
+      text-align: center;
+    }
+
+    .emergency-section h6 {
+      color: #dc3545;
+      font-weight: 700;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .emergency-section p {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .quick-action-btn {
+      background: rgba(220, 53, 69, 0.1);
+      color: #dc3545;
+      border: 1px solid rgba(220, 53, 69, 0.3);
+      border-radius: 20px;
+      padding: 8px 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quick-action-btn:hover {
+      background: rgba(220, 53, 69, 0.2);
+      transform: translateY(-1px);
+    }
+
+    /* Logout Widget Styles */
+    #logout-widget-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(8px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    .logout-widget {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      padding: 40px;
+      width: 380px;
+      text-align: center;
+      border: 1px solid rgba(233, 30, 99, 0.2);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .logout-widget h4 {
+      font-weight: 700; color: #2c3e50; margin-bottom: 15px;
+    }
+    .logout-widget p {
+      color: #666; font-size: 0.95rem; margin-bottom: 30px;
+    }
+    
+    .logout-widget-actions {
+      display: flex; gap: 15px; justify-content: center;
+    }
+    .logout-btn-confirm {
+      background: #e91e63; color: white; border: none; border-radius: 15px;
+      padding: 10px 25px; font-weight: 600; transition: all 0.3s ease;
+    }
+    .logout-btn-cancel {
+      background: #f1f1f1; color: #666; border: none; border-radius: 15px;
+      padding: 10px 25px; font-weight: 600; transition: all 0.3s ease;
+    }
+    .logout-btn-confirm:hover { background: #d81b60; transform: scale(1.05); }
+    .logout-btn-cancel:hover { background: #e0e0e0; transform: scale(1.05); }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes scaleIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  </style>
+</head>
+<body>
+  <!-- Modern Navbar with Dark Text -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav" style="background: linear-gradient(135deg, #ffe6f2 0%, #e6f3ff 50%, #e6ffe6 100%); border: none; box-shadow: 0 1px 10px rgba(255,182,193,0.2); transition: all 0.3s ease; z-index: 1000; height: 60px;">
+    <div class="container-fluid px-4">
+      <!-- Brand -->
+      <a class="navbar-brand d-flex align-items-center" href="../frontend/index.html" style="font-weight: 600; font-size: 1.4rem; color: #2c3e50; text-decoration: none; letter-spacing: 1px;">
+        <img src="../images file/pic.jpg" alt="SoulZen" style="height: 25px; margin-right: 8px; border-radius: 12px; opacity: 0.8;">
+        <span style="color: #e91e63;">S</span><span style="color: #9c27b0;">oul</span><span style="color: #2196f3;">Zen</span>
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" style="border: none; padding: 2px 6px;">
+        <span style="color: #2c3e50; font-size: 1.2rem;"><i class="fas fa-bars"></i></span>
+      </button>
+
+      <!-- Navigation -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto align-items-center" style="gap: 8px;">
+          <li class="nav-item">
+            <a class="nav-link" href="../frontend/index.html#hero" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../frontend/index.html#about" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              About
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../frontend/index.html#feature" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Features
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./music.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Peace Box
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./games.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Games
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./therapists.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Therapists
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./diary.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Journal
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./yoga.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Yoga
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./articles.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Articles
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./learning.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Learn
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./quiz.html" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              Quiz
+            </a>
+          </li>
+          
+          <!-- Auth Section -->
+          <li class="nav-item d-none" id="nav-profile">
+            <a href="javascript:void(0)" class="nav-link" style="color: #2c3e50; font-weight: 500; font-size: 0.9rem; padding: 4px 10px; transition: all 0.3s ease; border-bottom: 1px solid transparent;">
+              <i class="fas fa-user" style="margin-right: 5px;"></i>Profile
+            </a>
+          </li>
+          <li class="nav-item d-none" id="nav-logout">
+            <a href="javascript:void(0)" class="nav-link" onclick="handleLogout()" style="color: #e91e63; font-weight: 600; font-size: 0.85rem; padding: 4px 8px; transition: all 0.3s ease; border-bottom: 2px solid #e91e63;">
+              <i class="fas fa-sign-out-alt" style="margin-right: 5px;"></i>Logout
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+  <script src="../scripts/auth-ui.js"></script>
+  <script>
+    // Profile page specific logic
+    (async function(){
+      try{
+        const me = await window.api.request('/api/auth/me', { method:'GET', auth:true });
+        
+        // Update profile info
+        if(me.user) {
+          document.getElementById('profile-name').textContent = me.user.name || 'Not provided';
+          document.getElementById('profile-email').textContent = me.user.email || 'Not provided';
+          
+          // Format join date
+          if(me.user.createdAt) {
+            const joinDate = new Date(me.user.createdAt);
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = joinDate.toLocaleDateString('en-US', options);
+            document.getElementById('profile-date').textContent = formattedDate;
+          }
+        }
+      }catch(err){
+        document.getElementById('profile-info').innerHTML = `
+          <div style="text-align: center; color: #e74c3c; padding: 20px;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 15px;"></i>
+            <p>Please login to view your profile.</p>
+            <button onclick="window.location.href='./Login.html'" class="btn-logout" style="margin-top: 15px;">
+              <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i>Login
+            </button>
+          </div>
+        `;
+      }
+    })();
+  </script>
+  <!-- Navbar ends -->
+
+  <div class="profile-container">
+    <div class="profile-card">
+      <div class="profile-header">
+        <h2>My Profile</h2>
+      </div>
+      
+      <div class="avatar-container">
+        <div class="avatar">
+          <i class="fas fa-user"></i>
+        </div>
+      </div>
+      
+      <div class="profile-info" id="profile-info">
+        <div class="info-row">
+          <span class="info-label">Name:</span>
+          <span class="info-value" id="profile-name">Loading...</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Email:</span>
+          <span class="info-value" id="profile-email">Loading...</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Member Since:</span>
+          <span class="info-value" id="profile-date">Loading...</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Status:</span>
+          <span class="info-value" style="color: #4caf50; font-weight: 600;">Active</span>
+        </div>
+      </div>
+      
+      <div class="emergency-section">
+        <h6><i class="fas fa-exclamation-triangle" style="margin-right: 8px;"></i>Emergency Support</h6>
+        <p>If you're in crisis or need immediate help, use the panic button below.</p>
+        
+        <button class="panic-button" onclick="showSOSModal()">
+          <i class="fas fa-phone-alt"></i>
+          <span>PANIC BUTTON</span>
+        </button>
+        
+        <div class="quick-actions">
+          <button class="quick-action-btn" onclick="showSOSModal()">
+            <i class="fas fa-heartbeat"></i> SOS
+          </button>
+          <button class="quick-action-btn" onclick="callEmergency()">
+            <i class="fas fa-phone"></i> 988
+          </button>
+          <button class="quick-action-btn" onclick="openChat()">
+            <i class="fas fa-comments"></i> Chat
+          </button>
+        </div>
+      </div>
+      
+      <div class="text-center mt-4">
+        <button id="logout-btn" class="btn-logout" onclick="handleLogout()">
+          <i class="fas fa-sign-out-alt" style="margin-right: 8px;"></i>Logout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../scripts/api.js"></script>
+  <script>
+    (async function(){
+      try{
+        const me = await window.api.request('/api/auth/me', { method:'GET', auth:true });
+        
+        // Update profile info
+        if(me.user) {
+          document.getElementById('profile-name').textContent = me.user.name || 'Not provided';
+          document.getElementById('profile-email').textContent = me.user.email || 'Not provided';
+          
+          // Format join date
+          if(me.user.createdAt) {
+            const joinDate = new Date(me.user.createdAt);
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = joinDate.toLocaleDateString('en-US', options);
+            document.getElementById('profile-date').textContent = formattedDate;
+          }
+        }
+      }catch(err){
+        document.getElementById('profile-info').innerHTML = `
+          <div style="text-align: center; color: #e74c3c; padding: 20px;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 15px;"></i>
+            <p>Please login to view your profile.</p>
+            <button onclick="window.location.href='./Login.html'" class="btn-logout" style="margin-top: 15px;">
+              <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i>Login
+            </button>
+          </div>
+        `;
+      }
+      
+      // Logout function - Show Custom Widget
+      window.handleLogout = function() {
+        document.getElementById('logout-widget-overlay').style.display = 'flex';
+      }
+      
+      // Logout Actions
+      window.confirmLogout = function() {
+        localStorage.removeItem('token');
+        localStorage.removeItem('userId');
+        localStorage.removeItem('userEmail');
+        localStorage.removeItem('userName');
+        window.location.href = './Login.html';
+      }
+      
+      window.cancelLogout = function() {
+        document.getElementById('logout-widget-overlay').style.display = 'none';
+      }
+      
+      // Add event listener to logout button
+      const logoutBtn = document.getElementById('logout-btn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', handleLogout);
+      }
+    })();
+  </script>
+
+  <!-- SOS Modal -->
+  <div class="modal fade" id="sosModal" tabindex="-1" role="dialog" aria-labelledby="sosModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content" style="background: linear-gradient(135deg, #ffe6f0 0%, #fff0f5 100%); border: none; border-radius: 20px;">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="sosModalLabel" style="color: #343148;">
+            <i class="fas fa-heartbeat text-danger"></i> Emergency Support
+          </h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <h6 style="color: #343148; margin-bottom: 15px;">Grounding Exercise:</h6>
+          <ol style="color: #666;">
+            <li><strong>Look</strong> at 5 things around you</li>
+            <li><strong>Touch</strong> 4 things you can feel</li>
+            <li><strong>Listen</strong> to 3 sounds you hear</li>
+            <li><strong>Smell</strong> 2 things you can smell</li>
+            <li><strong>Taste</strong> 1 thing you can taste</li>
+          </ol>
+          
+          <hr style="border-color: rgba(0,0,0,0.1);">
+          
+          <h6 style="color: #343148; margin-bottom: 15px;">Crisis Hotlines:</h6>
+          <div class="emergency-contacts">
+            <p style="margin-bottom: 10px;"><strong>National Suicide Prevention Lifeline:</strong><br>
+            <a href="tel:988" style="color: #ff6b9d; font-weight: bold; font-size: 1.2rem;">988</a></p>
+            <p style="margin-bottom: 10px;"><strong>Crisis Text Line:</strong><br>
+            Text HOME to <a href="sms:741741" style="color: #ff6b9d; font-weight: bold;">741741</a></p>
+            <p style="margin-bottom: 10px;"><strong>Trevor Project (LGBTQ+ Youth):</strong><br>
+            <a href="tel:1-866-488-7386" style="color: #ff6b9d; font-weight: bold;">1-866-488-7386</a></p>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Close</button>
+          <a href="./chat.html" class="btn btn-primary">Talk to Support</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JavaScript -->
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+
+  <script>
+    function showSOSModal() {
+      $('#sosModal').modal('show');
+    }
+
+    function callEmergency() {
+      if (confirm('Call 988 Suicide & Crisis Lifeline?')) {
+        window.location.href = 'tel:988';
+      }
+    }
+
+    function openChat() {
+      window.location.href = './chat.html';
+    }
+
+    // Panic button double-click confirmation
+    let panicTimeout;
+    document.addEventListener('DOMContentLoaded', function() {
+      const panicBtn = document.querySelector('.panic-button');
+      if (panicBtn) {
+        panicBtn.addEventListener('click', function() {
+          // Clear any existing timeout
+          clearTimeout(panicTimeout);
+          
+          // Set a timeout to show the modal after 1 second
+          panicTimeout = setTimeout(function() {
+            showSOSModal();
+          }, 1000);
+        });
+        
+        // If user clicks again within 1 second, call emergency immediately
+        panicBtn.addEventListener('dblclick', function(e) {
+          e.preventDefault();
+          clearTimeout(panicTimeout);
+          callEmergency();
+        });
+      }
+    });
+  </script>
+
+  <!-- Logout Confirmation Widget -->
+  <div id="logout-widget-overlay">
+    <div class="logout-widget">
+      <div style="font-size: 3rem; color: #e91e63; margin-bottom: 20px;">
+        <i class="fas fa-sign-out-alt"></i>
+      </div>
+      <h4>Logging Out?</h4>
+      <p>Are you sure you want to logout from SoulZen? We'll be here when you're ready to come back. 🌸</p>
+      <div class="logout-widget-actions">
+        <button class="logout-btn-confirm" onclick="confirmLogout()">Yes, Logout</button>
+        <button class="logout-btn-cancel" onclick="cancelLogout()">No, Stay</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
